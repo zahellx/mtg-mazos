@@ -54936,3 +54936,229 @@ Damn|slc|74
 Tether Technician // Tether Technician|afra|19
 Timber Protector|slc|57
 Mount Doom // Mount Doom|ahob|39
+Federation Outpost|trk|282
+Guinan, Ancient Advisor|trc|17
+There's Coffee in that Nebula|trk|369
+Troubling Tribbles|trk|41
+Dal R'El, Augment Orphan|trk|231
+Andoria|trk|275
+Live Long and Prosper|trk|244
+Dahar Master|trk|146
+Elim Garak, Simple Tailor|trk|106
+Troubling Tribbles|trk|408
+Jean-Luc Picard, Luminary|pspl|14
+Starfleet Communicator|trc|356
+Locutus, the One Who Speaks|trk|389
+Deep Space Scan|trk|53
+Rutherford, Upgraded Ensign|trk|32
+The Traveler|trk|254
+Obsidian Order Operative|trk|120
+Ferenginar|trk|283
+The Holodeck|trk|346
+Lwaxana Troi, Charming Guest|trk|157
+Gowron, Eager for Battle|trk|433
+Locutus of Borg|trc|97
+Romulus|trk|294
+Spock, Always Your Friend|trk|253
+Island|trk|308
+D'Vana Tendi, Optimistic Ensign|trk|236
+Pure Energy|trk|31
+Kirk, Commanding Officer|trk|243
+Energize|trk|56
+Phlox, Unorthodox Doctor|trk|250
+The Sword of Kahless|trc|357
+Tea, Earl Grey, Hot|trk|269
+Test of Courage|trk|220
+Locutus, the One Who Speaks|trk|245
+Nyota Uhura, Communications|trk|412
+Starfleet Academy|trk|297
+Excalbian Gamemaster|trk|16
+Storied Veteran|trk|429
+Infinite Diversity|trk|153
+Koloth, Tribble Hunter|trc|72
+Mirror Universe Intrusion|trk|248
+Erica Ortegas, Plucky Pilot|trk|149
+Join the Collective|trc|20
+Lt. Cmdr. Geordi La Forge|trk|70
+Storied Veteran|trk|129
+Tricorder|trk|270
+Constable Odo|trk|230
+Seven of Nine, Unassimilated|trk|1705
+Kobayashi Maru Scenario|trk|410
+Death Is Irrelevant|trk|102
+Adversary by Algorithm|trk|182
+The Wrath of Khan|trk|181
+Scotty, Miracle Worker|trk|79
+Those Old Scientists|trk|86
+Deep Space 9|trk|479
+Lieutenant Commander Data|trk|371
+Pet Sehlat|trk|28
+Branching Timeline|trk|185
+Year of Hell|trk|257
+Interstellar Effigy|trk|66
+The Unicomplex|trk|304
+D'Ghor Bloodletter|trk|101
+L'Rell, Fierce Visionary|trk|434
+Captain Benjamin Sisko|trk|6
+Earth, Sector 001|trk|281
+Georgiou, Terran Emperor|trk|457
+U.S.S. Enterprise-A, Free Spirit|trk|448
+Peace in Our Time|trk|367
+Una Chin-Riley, Number One|trk|42
+Captain Jean-Luc Picard|trk|363
+The Duras Sisters|trk|442
+Ensign Pavel Chekov|trk|409
+The Holodeck|trk|265
+Primary Unimatrix Adjunct|trk|368
+Exploratory Mission|trk|150
+Hit It!|trk|240
+Lore, Positronic Provocateur|trk|246
+Worf, Defiant Commander|trc|8
+Antagonist Incorporator|trk|3
+Deep Space 9|trk|556
+Stubborn Denial|sld|8500
+Starship Enterprise|trc|122
+U.S.S. Discovery, at Black Alert|trk|221
+Romulan Bird-of-Prey|trk|77
+Cleveland Booker, Empath|trk|229
+Plains|trk|307
+Hologram Stalker|trk|202
+D-7 Battle Cruiser|trk|145
+Impossible Choice|trk|116
+Test of Courage|trk|339
+"Tinkerer (Not the Urza's Saga-er one)"|trk|67
+Jadzia Dax, Living Legacy|trk|352
+Vexing Drone|trk|45
+Test of Loyalty|trk|134
+U.S.S. Discovery, at Black Alert|trk|554
+Organic Avulsion Unit|trk|376
+Captain Pike, Fullness of Time|trk|188
+The Unicomplex|trk|337
+Suurok-Class Science Vessel|trk|83
+Saavik, Stoic Student|trk|530
+Worf, Honor-Bound Warrior|trk|445
+L'Rell, Fierce Visionary|trk|247
+Subcommander T'Pol|trk|82
+Mr. Spock, Science Officer|trk|353
+Live Long and Prosper|trk|423
+Worf, Intelligence Contractor|trk|180
+Overflow Submatrix|trk|122
+The Duras Sisters|trk|235
+Khan, Vengeful Heart|trk|416
+Mountain|trk|315
+Kira Nerys, Firebrand|trk|242
+Death Is Irrelevant|trk|375
+Test of Conviction|trk|39
+Quark's Bar|trk|292
+Kirk, Commanding Officer|trk|355
+Command Subadjunct|trk|9
+Federation Outpost|trk|332
+Mountain|trk|310
+Q, Stacking the Deck|trk|383
+Test of Priorities|trk|85
+There's Coffee in that Nebula|trk|40
+The Borg Queen|trc|1
+Ravenous Cosmozoan|trk|167
+The Doctor, EMH|trk|234
+Jean-Luc Picard, Luminary|trc|3
+Death Is Irrelevant|trk|362
+Excalbian Gamemaster|trk|527
+"Coastal Ren Faire"|trk|46
+Zero, Incorporeal Sensate|trk|258
+Borg Cube|trk|555
+Quark, Humble Proprietor|trk|166
+Worf, Honor-Bound Warrior|trk|524
+Data, New Life|trk|52
+Replicator|trk|525
+Bristly Bill, Spine Sower|sds|15
+Mirror Universe Intrusion|trk|354
+Worf, Intelligence Contractor|trk|441
+Peace in Our Time|trk|27
+Jake Sisko, War Correspondent|trk|205
+Locutus of Borg|trc|209
+Resistance Is Futile|trk|338
+D-7 Battle Cruiser|trk|553
+Ensign Pavel Chekov|trk|57
+Captain Jonathan Archer|trk|186
+U.S.S. Reliant, From Hell's Heart|trk|135
+Khan, Vengeful Heart|trk|119
+Cetacean Ops|trk|48
+Dominion Saboteur|trk|345
+Quark's Bar|trk|350
+Replicator|trk|267
+The Inner Light|trk|241
+Nyota Uhura, Communications|trk|75
+Temporal Conqueror|trk|219
+U.S.S. Enterprise-A, Free Spirit|trk|550
+Worf, Honor-Bound Warrior|trk|256
+Dr. McCoy, Surly Surgeon|trk|14
+Geordi La Forge, Innovator|trc|42
+Swamp|trk|309
+Daniels, Temporal Agent|trk|232
+Captain Jean-Luc Picard|trk|7
+Plains|trk|312
+Quark's Bar|trk|335
+Primary Unimatrix Adjunct|trk|30
+Mr. Spock, Science Officer|trk|1702
+Jadzia Dax, Living Legacy|trk|204
+Conquest Mission|trk|342
+Bat'leth|trk|426
+Quark, Humble Proprietor|trk|347
+Constable Odo|trk|348
+Captain Benjamin Sisko|trk|344
+Blastoneuron|trk|96
+Dr. Joseph M'Benga|trk|196
+Mirror Universe Intrusion|trk|424
+Deep Space Scan|trk|370
+Lieutenant Commander Data|trk|69
+Type-2 Phaser|trk|271
+Forest|trk|316
+Kobayashi Maru Scenario|trk|68
+Risa|trk|293
+Unexplored Territory|trk|303
+Kenrith, the Returned King|sds|3
+Spot, Felis catus|trc|29
+A Good Day to Die|trk|428
+Commander Spock|trc|2
+Mr. Spock, Science Officer|trk|74
+Vash, Freelance Archaeologist|trk|255
+Minamo, School at Water's Edge|sds|27
+Gowron, Eager for Battle|trk|237
+Cardassia Prime|trk|280
+Scotty, Miracle Worker|trk|413
+U.S.S. Reliant, From Hell's Heart|trk|552
+Q, Stacking the Deck|trk|165
+Seven of Nine, Unassimilated|trk|80
+Warp Core|trk|274
+Orion|trk|288
+Lt. Cmdr. Geordi La Forge|trk|372
+Swamp|trk|314
+Captain Michael Burnham|trk|143
+Mr. Spock, Science Officer|trk|411
+Dr. McCoy, Surly Surgeon|trk|402
+Command Chair|trc|111
+Miles O'Brien, Transporter Ops|trk|24
+Lieutenant Commander Data|trk|1703
+Borg Cube|trk|227
+Prosper, Tome-Bound|sds|24
+Resistance Is Futile|trk|378
+Seven of Nine, Unassimilated|trk|373
+Locutus, the One Who Speaks|trk|360
+Island|trk|313
+Starfleet Academy|trk|336
+Gray and Adira, Forever Joined|trk|238
+Engineered Explosives|trk|264
+Lt. Cmdr. Geordi La Forge|trk|1706
+Forest|trk|311
+Command Subadjunct|trk|498
+Lieutenant Commander Data|trk|359
+Qo'noS|trk|291
+Hemmer, Fixing What Is Broken|trk|239
+Command Subadjunct|trk|341
+Starship Enterprise|trc|211
+Conquest Mission|trk|10
+Nyota Uhura, Communications|trk|358
+Vulcan|trk|305
+All Good Things...|trk|226
+Sylvia Tilly, Joy of Discovery|trk|217
+Bajor|trk|277
