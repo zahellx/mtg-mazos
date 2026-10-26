@@ -246,16 +246,18 @@ function missingForDeck(deck, includeBasics) {
   return out;
 }
 
-// Nº de cartas que faltan; null si no hay carpeta física de este mazo en ManaBox.
+// Un mazo sin carpeta en ManaBox está EN PROCESO de montaje, no es un mazo que
+// no se pueda comparar: simplemente no tiene nada colocado y le falta todo.
+const sinCarpeta = (deck) => Object.keys(myFolderOf(deck)).length === 0;
+
+// Nº de cartas que le faltan al mazo.
 function deckMissingCount(deck) {
-  if (Object.keys(myFolderOf(deck)).length === 0) return null;
   return missingForDeck(deck, false).length;
 }
 
 // Dos cifras por mazo: faltan pero están en otro mazo/carpeta (avail) vs no las tienes (buy).
-// Los proxies no cuentan (están resueltos). null si no hay carpeta física.
+// Los proxies no cuentan (están resueltos).
 function deckCounts(deck) {
-  if (Object.keys(myFolderOf(deck)).length === 0) return null;
   let inDecks = 0, inBinders = 0, buy = 0, missing = 0, proxied = 0, ordered = 0;
   for (const c of missingForDeck(deck, false)) {
     missing++;
@@ -266,7 +268,7 @@ function deckCounts(deck) {
     else if (c.category === "binder") inBinders++;
     else buy++;
   }
-  return { inDecks, inBinders, buy, missing, proxied, ordered };
+  return { inDecks, inBinders, buy, missing, proxied, ordered, nuevo: sinCarpeta(deck) };
 }
 
 // ── Render ────────────────────────────────────────────────────────────────────
@@ -336,17 +338,19 @@ function renderDecksInner(filter = "") {
     .sort((a, b) => (deckMissingCount(b) || 0) - (deckMissingCount(a) || 0) || a.name.localeCompare(b.name));
 
   for (const deck of decks) {
-    const cnt = hasCollection() ? deckCounts(deck) : null; // null = sin carpeta física
+    const cnt = hasCollection() ? deckCounts(deck) : null; // null = sin colección importada
     let badge;
     if (cnt == null) badge = `<div class="badge">–</div>`;
     else if (!cnt.missing) badge = `<div class="badge zero" title="Completo con cartas reales">✓</div>`;
     else {
+      const nuevo = cnt.nuevo
+        ? `<span class="bp nuevo" title="Sin montar: todavía no tiene carpeta en ManaBox">🧱 sin montar</span>` : "";
       // Jugable con proxies: la marca se AÑADE a los contadores, no los sustituye.
       const proxyOk = cnt.proxied === cnt.missing
         ? `<span class="bp proxyok" title="Jugable ya: lo que falta está cubierto con proxies">🎭✓</span>` : "";
       const orderedPill = cnt.ordered
         ? `<span class="bp ordered" title="Pedidas: en camino">🚚 ${cnt.ordered}</span>` : "";
-      badge = `<div class="badge-pair">${proxyOk}${orderedPill}
+      badge = `<div class="badge-pair">${nuevo}${proxyOk}${orderedPill}
         <span class="bp avail" title="Faltan: están en otro mazo">🗂️ ${cnt.inDecks}</span>
         <span class="bp binder" title="Faltan: están en otra carpeta (no mazo)">📦 ${cnt.inBinders}</span>
         <span class="bp buy" title="No las tienes: por comprar">🛒 ${cnt.buy}</span>
@@ -402,12 +406,6 @@ function renderConflicts() {
       <button class="btn" style="margin-top:16px;max-width:280px" onclick="document.getElementById('csvInput').click()">Importar colección (CSV)</button></div>`;
     return;
   }
-  if (Object.keys(myFolderOf(currentDeck)).length === 0) {
-    wrap.innerHTML = `<div class="empty"><div class="big">🗂️</div>
-      <div>No encuentro la carpeta física <b>“${escapeHtml(currentDeck.manaboxFolder || currentDeck.name)}”</b> en tu ManaBox (Binder Type = deck).<br>
-      Crea esa carpeta en ManaBox con las cartas de este mazo para poder comparar.</div></div>`;
-    return;
-  }
   if (!scoped.length) {
     wrap.innerHTML = `<div class="empty"><div class="big">✅</div>
       <div>No le falta ninguna carta a este mazo: todo está en su carpeta física.</div></div>`;
@@ -434,6 +432,15 @@ function renderConflicts() {
   const cmInDeck = missingForDeck(currentDeck, true).filter((c) => cardmarket[c.name] != null);
   const cmBtn = cmInDeck.length
     ? `<button type="button" class="btn secondary" id="copyDeckCM" style="margin-bottom:12px;">📋 Copiar lista Cardmarket de este mazo (${cmInDeck.length})</button>`
+    : "";
+
+  // Sin carpeta en ManaBox el mazo está sin montar: se avisa y se sigue, que lo
+  // que importa es justo esto — qué hay que comprar y qué está en otra carpeta.
+  const aviso = sinCarpeta(currentDeck)
+    ? `<div class="aviso-nuevo">🧱 <b>Sin montar.</b> Todavía no tiene carpeta
+        “${escapeHtml(currentDeck.manaboxFolder || currentDeck.name)}” en ManaBox, así que
+        le faltan las ${scoped.length} cartas. Abajo tienes cuáles puedes mover desde otra
+        carpeta, cuáles están metidas en otros mazos y cuáles hay que comprar.</div>`
     : "";
 
   const hint = selectionMode
@@ -472,7 +479,7 @@ function renderConflicts() {
       }).join("")
     : `<div class="empty"><div class="muted">Sin cartas con los filtros activos.</div></div>`;
 
-  wrap.innerHTML = summary + cmBtn + hint + rowsHtml;
+  wrap.innerHTML = aviso + summary + cmBtn + hint + rowsHtml;
   if (window.mtgImg) window.mtgImg.load(wrap);
 
   const cmb = $("copyDeckCM");

@@ -76,6 +76,9 @@ main { padding: 14px 16px 40px; max-width: 820px; margin: 0 auto; }
 .badge-pair .bp.avail { background: #3a2a14; color: var(--warn); }
 .badge-pair .bp.binder { background: #16291f; color: var(--ok); }
 .badge-pair .bp.buy { background: #3a1414; color: var(--bad); }
+.badge-pair .bp.nuevo { background: #2b2318; color: #e9c46a; border: 1px solid #6b5426; font-size: 11px; }
+.aviso-nuevo { background: #2b2318; border: 1px solid #6b5426; color: #f0d79a; border-radius: 12px; padding: 11px 13px; margin-bottom: 12px; font-size: 13px; line-height: 1.45; }
+.aviso-nuevo b { color: #ffd98a; }
 
 /* Detalle de mazo: lista de conflictos */
 .conflict {
