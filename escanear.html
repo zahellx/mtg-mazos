@@ -7,14 +7,14 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>Escanear cartas</title>
-  <link rel="stylesheet" href="styles.css?v=69" />
+  <link rel="stylesheet" href="styles.css?v=70" />
 </head>
 <body>
   <header>
     <div class="h-row">
       <a class="back-btn" href="index.html" style="text-decoration:none">‹ Mazos</a>
       <h1 id="title">📷 Escanear</h1>
-      <button class="back-btn" id="desBtn" title="Lista de deseados">💚</button>
+      <button class="back-btn" id="desBtn" title="Mis listas de búsqueda">💚</button>
       <button class="back-btn" id="cfgBtn" title="Filtros de Cardmarket">⚙️</button>
     </div>
     <div class="meta" id="syncMeta"></div>
@@ -63,12 +63,17 @@
     <!-- Lista de deseados -->
     <section id="desView" class="hidden">
       <div class="collection-bar">
-        <div class="title">💚 Lista de deseados</div>
+        <div class="title">⭐ Mis listas de búsqueda</div>
         <p class="note" style="margin-top:0">
-          Cartas que buscas, con el precio máximo que quieres pagar. Al escanear
-          una que esté aquí (o en tu lista de Cardmarket) te aviso en la ficha.
+          Al escanear una carta de cualquiera de las dos listas te aviso en la ficha,
+          con tu precio máximo por idioma. Los precios son los mismos en las dos:
+          una carta tiene un tope, esté donde esté.
         </p>
-        <div class="filters" style="margin-top:8px">
+        <div class="tabs" id="desTabs" style="margin-top:8px">
+          <button class="tab active" data-lista="buscados">💚 Buscados</button>
+          <button class="tab" data-lista="cardmarket">📋 Cardmarket</button>
+        </div>
+        <div class="filters" id="desAddBox" style="margin-top:8px">
           <input type="search" id="desName" placeholder="Nombre de la carta" />
           <input type="number" id="desPrice" class="mini-input" placeholder="máx" min="0" step="0.5" inputmode="decimal" style="width:76px" />
           <select id="desMoneda" class="mini-input" style="width:58px"><option value="eur">€</option><option value="jpy">¥</option></select>
@@ -115,9 +120,9 @@
     </section>
   </main>
 
-  <script src="deteccion.js?v=69"></script>
-  <script src="img.js?v=69"></script>
-  <script src="sync.js?v=69"></script>
-  <script src="escanear.js?v=69"></script>
+  <script src="deteccion.js?v=70"></script>
+  <script src="img.js?v=70"></script>
+  <script src="sync.js?v=70"></script>
+  <script src="escanear.js?v=70"></script>
 </body>
 </html>

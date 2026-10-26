@@ -3,7 +3,11 @@
 // El precio real por idioma/estado solo está en Cardmarket: por eso los botones
 // rápidos abren la carta allí con TUS filtros ya aplicados.
 const CARDMARKET_KEY = "mtg-cardmarket-v1";   // lista de Cardmarket (compartida con Deck Builder)
-const DESEADOS_KEY = "mtg-deseados-v1";       // deseados: {nombre: {eur: precio máximo}}
+const DESEADOS_KEY = "mtg-deseados-v1";       // buscados: solo pertenencia a la lista
+// Los precios máximos van aparte, compartidos por las dos listas: la de
+// Cardmarket la usan también Mis Mazos y Deck Builder, y ahí el valor tiene
+// que seguir siendo un número (hacen Math.max y sumas con él).
+const TOPES_KEY = "mtg-topes-v1";             // {nombre: {idioma: {v, m}}}
 const PRESETS_KEY = "mtg-scan-presets-v1";    // botones rápidos de filtros
 const PENDING_KEY = "mtg-scan-pending-v1";    // lista de pendientes escaneadas
 const FX_KEY = "mtg-fx-v1";                   // cambio EUR->JPY automático
@@ -17,6 +21,7 @@ const save = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); if (window.
 
 let cardmarket = load(CARDMARKET_KEY, {});
 let deseados = load(DESEADOS_KEY, {});
+let topes = load(TOPES_KEY, {});
 let presets = load(PRESETS_KEY, []);
 let pending = load(PENDING_KEY, []);
 let names = [];           // catálogo de nombres
@@ -29,15 +34,30 @@ const IDIOMAS = { any: "Cualquiera", en: "Inglés", ja: "Japonés", es: "Españo
 
 // La wishlist admite formato antiguo (número) y nuevo ({q, eur}).
 const wishQty = (v) => (typeof v === "object" && v ? (v.q || 1) : (typeof v === "number" ? v : 1));
-const wishEur = (v) => (typeof v === "object" && v && v.eur ? Number(v.eur) : null);
 const inWishlist = (name) => cardmarket[name] != null;
 const enDeseados = (name) => deseados[name] != null;
-/** Precios máximos por idioma. Admite el formato viejo (un solo tope en €). */
+const conTope = (name) => Object.keys(preciosDe(name)).length > 0;
+/** Precios máximos por idioma de una carta, esté en la lista que esté. */
 function preciosDe(name) {
-  const d = deseados[name];
-  if (!d) return {};
-  if (d.precios) return d.precios;
-  return d.eur != null ? { any: { v: Number(d.eur), m: "eur" } } : {};
+  return topes[name] || {};
+}
+
+/** Trae a TOPES los precios que antes vivían dentro de cada lista. */
+function migrarTopes() {
+  let cambió = false;
+  const mete = (name, pr) => {
+    if (!pr || !Object.keys(pr).length || topes[name]) return;
+    topes[name] = pr; cambió = true;
+  };
+  for (const [name, d] of Object.entries(deseados)) {
+    if (!d || typeof d !== "object") continue;
+    if (d.precios) mete(name, d.precios);
+    else if (d.eur != null) mete(name, { any: { v: Number(d.eur), m: "eur" } });
+  }
+  for (const [name, c] of Object.entries(cardmarket)) {
+    if (c && typeof c === "object" && c.eur != null) mete(name, { any: { v: Number(c.eur), m: "eur" } });
+  }
+  if (cambió) save(TOPES_KEY, topes);
 }
 
 /** Tope de referencia en euros: el de "cualquiera" si lo hay, si no el más bajo. */
@@ -597,25 +617,15 @@ function renderCard(card, caja) {
   const precio = card.prices && card.prices.eur ? Number(card.prices.eur) : null;
   const precioFoil = card.prices && card.prices.eur_foil ? Number(card.prices.eur_foil) : null;
   const w = cardmarket[card.name];
-  const objetivo = wishEur(w);
-  const tope = topeDeseado(card.name);
   const img = (card.image_uris && card.image_uris.normal) || (card.card_faces && card.card_faces[0].image_uris && card.card_faces[0].image_uris.normal) || "";
 
-  const veredicto = (lim) => (lim == null || precio == null) ? "" : `
-    <div class="wish-verdict ${precio <= lim ? "good" : "bad"}">
-      ${precio <= lim ? "✅ La referencia está por debajo de tu precio" : "⚠️ La referencia está por encima de tu precio"}
-    </div>`;
-  const aviso = (w != null ? `
+  const dónde = [w != null ? `📋 lista de Cardmarket (${wishQty(w)} copia/s)` : "", enDeseados(card.name) ? "💚 buscados" : ""].filter(Boolean);
+  const aviso = dónde.length ? `
     <div class="wish-alert">
-      <div class="wish-title">📋 ¡Está en tu lista de Cardmarket!</div>
-      <div>Quieres <b>${wishQty(w)}</b> copia(s)${objetivo != null
-        ? ` · tu precio objetivo: <b>${eur(objetivo)}</b> <span class="yen">${yen(objetivo)}</span>` : " · sin precio objetivo puesto"}</div>
-      ${veredicto(objetivo)}
-    </div>` : "") + (tope != null || enDeseados(card.name) ? `
-    <div class="wish-alert">
-      <div class="wish-title">💚 ¡Está en tus deseados!</div>
+      <div class="wish-title">⭐ ¡La estás buscando!</div>
+      <div>Está en: <b>${dónde.join(" · ")}</b></div>
       ${filasPrecio(card.name, precio) || "<div>Sin precio máximo puesto</div>"}
-    </div>` : "");
+    </div>` : "";
 
   const botones = presets.length
     ? presets.map((p, i) => `<a class="btn cm-quick" href="${esc(cmLink(card, p))}" target="_blank" rel="noopener">🛒 ${esc(p.name)}</a>`).join("")
@@ -661,8 +671,10 @@ function renderCard(card, caja) {
 
 /** Marca de las listas en las que está la carta. */
 function etiquetasLista(name) {
+  const t = topeDeseado(name);
   return (inWishlist(name) ? ' <span class="cm-badge">📋</span>' : "")
-       + (enDeseados(name) ? ` <span class="cm-badge des">💚${topeDeseado(name) != null ? " " + eur(topeDeseado(name)) : ""}</span>` : "");
+       + (enDeseados(name) ? ' <span class="cm-badge des">💚</span>' : "")
+       + (t != null ? ` <span class="cm-badge">máx ${eur(t)}</span>` : "");
 }
 
 // ── Sesión de escaneo (se acumula, como el montón de cartas) ─────────────────
@@ -722,17 +734,22 @@ function ponPrecio(nombre, idioma, v, moneda) {
   const pr = Object.assign({}, preciosDe(nombre));
   if (v == null || !isFinite(v) || v <= 0) delete pr[idioma];
   else pr[idioma] = { v, m: moneda === "jpy" ? "jpy" : "eur" };
-  deseados[nombre] = { precios: pr };
-  save(DESEADOS_KEY, deseados);
+  if (Object.keys(pr).length) topes[nombre] = pr; else delete topes[nombre];
+  save(TOPES_KEY, topes);
 }
 
-/** Lista de deseados: cada carta con su precio máximo por idioma. */
+let pestanaLista = "buscados";   // "buscados" | "cardmarket"
+
+/** Las dos listas, cada carta con su precio máximo por idioma. */
 function renderDeseados() {
   const caja = $("desList");
   if (!caja) return;
   pintarTasa();
-  const nombres = Object.keys(deseados).sort((a, b) => a.localeCompare(b));
+  const cm = pestanaLista === "cardmarket";
+  const nombres = Object.keys(cm ? cardmarket : deseados).sort((a, b) => a.localeCompare(b));
   $("desCount").textContent = nombres.length ? `${nombres.length} carta(s)` : "Vacía";
+  $("desAddBox").style.display = cm ? "none" : "flex";
+  document.querySelectorAll("#desTabs .tab").forEach((t) => t.classList.toggle("active", (t.dataset.lista === "cardmarket") === cm));
   caja.innerHTML = nombres.length ? nombres.map((n) => {
     const pr = preciosDe(n);
     const puestos = Object.keys(IDIOMAS).filter((k) => pr[k]);
@@ -740,8 +757,10 @@ function renderDeseados() {
     return `<div class="des-carta">
       <div class="cm-row">
         <img loading="lazy" data-name="${esc(n)}" src="${window.mtgImg ? window.mtgImg.placeholder : ""}" alt="${esc(n)}" />
-        <div class="cm-name">${esc(n)}<div class="note">${puestos.length ? puestos.length + " idioma(s)" : "sin precio"}</div></div>
-        <button class="cm-x" data-desdel="${esc(n)}" title="Quitar">×</button>
+        <div class="cm-name">${esc(n)}<div class="note">${
+          (cm ? `${qtyCM(cardmarket[n])} copia(s) · ` : "") +
+          (puestos.length ? puestos.length + " idioma(s)" : "sin precio")}</div></div>
+        <button class="cm-x" data-desdel="${esc(n)}" title="${cm ? "Quitar de Cardmarket" : "Quitar de buscados"}">×</button>
       </div>
       ${puestos.map((k) => `
         <div class="des-edit">
@@ -760,7 +779,9 @@ function renderDeseados() {
           ${libres.map((k) => `<option value="${k}">${IDIOMAS[k]}</option>`).join("")}
         </select></div>` : ""}
     </div>`;
-  }).join("") : `<div class="empty">Nada en deseados todavía. Añade cartas desde su ficha o aquí arriba.</div>`;
+  }).join("") : `<div class="empty">${cm
+      ? "Tu lista de Cardmarket está vacía. Se llena desde Mis Mazos, Deck Builder o la ficha de una carta."
+      : "Nada en buscados todavía. Añade cartas desde su ficha o aquí arriba."}</div>`;
   if (window.mtgImg) window.mtgImg.load(caja);
 
   const refresca = () => { renderDeseados(); renderPending(); };
@@ -789,9 +810,18 @@ function renderDeseados() {
     };
   });
   caja.querySelectorAll("[data-desdel]").forEach((b) => {
-    b.onclick = () => { delete deseados[b.dataset.desdel]; save(DESEADOS_KEY, deseados); refresca(); };
+    b.onclick = () => {
+      const n = b.dataset.desdel;
+      // Solo sale de la lista: el precio máximo se queda, por si la vuelves a meter.
+      if (cm) { delete cardmarket[n]; save(CARDMARKET_KEY, cardmarket); }
+      else { delete deseados[n]; save(DESEADOS_KEY, deseados); }
+      refresca();
+    };
   });
 }
+
+/** Cantidad de una entrada de la lista de Cardmarket (puede ser número u objeto). */
+const qtyCM = (v) => (typeof v === "object" && v ? (v.q || 1) : (Number(v) || 1));
 
 /** El cambio €/¥: el tuyo manda; el automático queda como referencia. */
 function pintarTasa() {
@@ -900,6 +930,7 @@ async function escanearImagen(file) {
 
 // ── Arranque ──────────────────────────────────────────────────────────────────
 async function init() {
+  migrarTopes();
   renderPending();
   renderDeseados();
   renderPresets();
@@ -939,6 +970,9 @@ async function init() {
   };
   $("manualName").onkeydown = (e) => { if (e.key === "Enter") $("manualGo").click(); };
 
+  document.querySelectorAll("#desTabs .tab").forEach((t) => {
+    t.onclick = () => { pestanaLista = t.dataset.lista; renderDeseados(); };
+  });
   $("desBtn").onclick = () => { $("scanView").classList.add("hidden"); $("desView").classList.remove("hidden"); stopCam(); renderDeseados(); };
   $("desBack").onclick = () => { $("desView").classList.add("hidden"); $("scanView").classList.remove("hidden"); startCam(); };
   $("desIdioma").innerHTML = Object.keys(IDIOMAS).map((k) => `<option value="${k}">${IDIOMAS[k]}</option>`).join("");
