@@ -558,13 +558,17 @@ function showCandidates(cand) {
   $("detail").querySelectorAll("[data-pick]").forEach((el) => { el.onclick = () => openCard(el.dataset.pick); });
 }
 
-/** Trae una carta de Scryfall por nombre exacto. */
+/** Trae una carta de Scryfall por nombre exacto, recordando lo ya pedido. */
+const cartasVistas = new Map();
 async function traerCarta(name) {
+  if (cartasVistas.has(name)) return cartasVistas.get(name);
+  let card = null;
   try {
     const r = await fetch(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}`);
-    if (r.ok) return await r.json();
+    if (r.ok) card = await r.json();
   } catch (_) {}
-  return null;
+  if (card) cartasVistas.set(name, card);
+  return card;
 }
 
 async function openCard(name) {
@@ -612,12 +616,25 @@ function filasPrecio(name, precio) {
   }).join("");
 }
 
+/** El texto de reglas tal cual, con la fuerza/resistencia o la lealtad. */
+function textoReglas(card) {
+  const caras = card.card_faces && card.card_faces.length ? card.card_faces : [card];
+  return caras.map((f) => {
+    const cuerpo = f.oracle_text || "";
+    const pt = f.power != null ? `${f.power}/${f.toughness}` : (f.loyalty != null ? `Lealtad ${f.loyalty}` : "");
+    if (!cuerpo && !pt) return "";
+    const cabeza = caras.length > 1 ? `<b>${esc(f.name || "")}</b> <span class="meta">${esc(f.type_line || "")}</span><br>` : "";
+    return `<div class="cara">${cabeza}${esc(cuerpo).replace(/\n/g, "<br>")}${pt ? `<div class="pt">${esc(pt)}</div>` : ""}</div>`;
+  }).filter(Boolean).join("");
+}
+
 function renderCard(card, caja) {
   caja = caja || $("detail");
   const precio = card.prices && card.prices.eur ? Number(card.prices.eur) : null;
   const precioFoil = card.prices && card.prices.eur_foil ? Number(card.prices.eur_foil) : null;
   const w = cardmarket[card.name];
   const img = (card.image_uris && card.image_uris.normal) || (card.card_faces && card.card_faces[0].image_uris && card.card_faces[0].image_uris.normal) || "";
+  const reglas = textoReglas(card);
 
   const dónde = [w != null ? `📋 lista de Cardmarket (${wishQty(w)} copia/s)` : "", enDeseados(card.name) ? "💚 buscados" : ""].filter(Boolean);
   const aviso = dónde.length ? `
@@ -644,6 +661,7 @@ function renderCard(card, caja) {
         <div class="note">Precio de referencia (tendencia). El real por idioma y estado, en Cardmarket.</div>
       </div>
     </div>
+    ${reglas ? `<div class="scan-oracle">${reglas}</div>` : ""}
     <div class="cm-quick-wrap">${botones}</div>
     <div class="cm-actions" style="margin-top:10px">
       <button class="btn secondary js-addCM">${w != null ? "📋 Ya está en Cardmarket" : "📋 A Cardmarket"}</button>
@@ -739,6 +757,26 @@ function ponPrecio(nombre, idioma, v, moneda) {
 }
 
 let pestanaLista = "buscados";   // "buscados" | "cardmarket"
+let desAbierta = null;           // la carta cuya ficha está desplegada en la lista
+
+/** El hueco de la ficha va justo detrás de su fila, así no hay que buscarlo
+ *  por nombre (hay cartas con comas y apóstrofos en el nombre). */
+const huecoDe = (row) => (row && row.nextElementSibling && row.nextElementSibling.hasAttribute("data-desdet")
+  ? row.nextElementSibling : null);
+const filaDe = (n) => Array.prototype.find.call($("desList").querySelectorAll(".js-ficha"), (r) => r.dataset.n === n);
+
+/** Despliega la ficha de la carta dentro de su fila de la lista. */
+async function detalleEnLista(n) {
+  const hueco = huecoDe(filaDe(n));
+  if (!hueco) return;
+  hueco.classList.remove("hidden");
+  if (!hueco.innerHTML) hueco.innerHTML = `<div class="empty">⏳ Cargando…</div>`;
+  const card = await traerCarta(n);
+  if (desAbierta !== n) return;   // la cerraste mientras cargaba
+  if (!card) { hueco.innerHTML = `<div class="empty">❌ No pude cargar la carta.</div>`; return; }
+  await getFx();
+  if (desAbierta === n) renderCard(card, hueco);
+}
 
 /** Las dos listas, cada carta con su precio máximo por idioma. */
 function renderDeseados() {
@@ -755,13 +793,14 @@ function renderDeseados() {
     const puestos = Object.keys(IDIOMAS).filter((k) => pr[k]);
     const libres = Object.keys(IDIOMAS).filter((k) => !pr[k]);
     return `<div class="des-carta">
-      <div class="cm-row">
+      <div class="cm-row js-ficha" data-n="${esc(n)}">
         <img loading="lazy" data-name="${esc(n)}" src="${window.mtgImg ? window.mtgImg.placeholder : ""}" alt="${esc(n)}" />
         <div class="cm-name">${esc(n)}<div class="note">${
           (cm ? `${qtyCM(cardmarket[n])} copia(s) · ` : "") +
           (puestos.length ? puestos.length + " idioma(s)" : "sin precio")}</div></div>
         <button class="cm-x" data-desdel="${esc(n)}" title="${cm ? "Quitar de Cardmarket" : "Quitar de buscados"}">×</button>
       </div>
+      <div class="des-detalle hidden" data-desdet="${esc(n)}"></div>
       ${puestos.map((k) => `
         <div class="des-edit">
           <span class="des-idioma">${IDIOMAS[k]}</span>
@@ -809,6 +848,26 @@ function renderDeseados() {
       refresca();
     };
   });
+  // Pinchar la fila abre la ficha aquí mismo: qué hace la carta, su precio de
+  // referencia y los botones de Cardmarket, sin salir de la lista.
+  caja.querySelectorAll(".js-ficha").forEach((row) => {
+    row.onclick = (e) => {
+      if (e.target.dataset.desdel !== undefined) return;
+      const n = row.dataset.n;
+      if (desAbierta === n) {
+        desAbierta = null;
+        const h = huecoDe(row);
+        if (h) { h.classList.add("hidden"); h.innerHTML = ""; }
+        return;
+      }
+      desAbierta = n;
+      caja.querySelectorAll("[data-desdet]").forEach((h) => { h.classList.add("hidden"); h.innerHTML = ""; });
+      detalleEnLista(n);
+    };
+  });
+  if (desAbierta && nombres.indexOf(desAbierta) >= 0) detalleEnLista(desAbierta);
+  else desAbierta = null;
+
   caja.querySelectorAll("[data-desdel]").forEach((b) => {
     b.onclick = () => {
       const n = b.dataset.desdel;

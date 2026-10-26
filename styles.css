@@ -293,6 +293,12 @@ a { color: var(--accent); }
 .ses-item { border-bottom: 1px solid var(--border); }
 .ses-item:last-child { border-bottom: 0; }
 .ses-detalle { padding: 0 6px 12px; background: rgba(255,255,255,.02); }
+.des-detalle { padding: 2px 6px 12px; background: rgba(255,255,255,.02); border-radius: 10px; }
+.cm-row.js-ficha { cursor: pointer; }
+.cm-row.js-ficha:active { border-color: var(--accent); }
+.scan-oracle { font-size: 13px; line-height: 1.45; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-top: 8px; white-space: normal; }
+.scan-oracle .cara + .cara { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); }
+.scan-oracle .pt { margin-top: 5px; font-weight: 700; color: var(--accent); }
 .cm-badge.des { background: rgba(62,207,142,.18); color: var(--ok); }
 /* Precios máximos por idioma */
 .des-carta { border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; }
