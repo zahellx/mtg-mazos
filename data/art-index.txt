@@ -55162,3 +55162,565 @@ Vulcan|trk|305
 All Good Things...|trk|226
 Sylvia Tilly, Joy of Discovery|trk|217
 Bajor|trk|277
+Supreme Verdict|trc|480
+Officer|ttrk|15
+Sulu, Space Swashbuckler|trk|407
+Salt Vampire // Salt Vampire|atrk|28
+Hologram Janeway|trk|21
+Julian Bashir, Frontier Doctor|trc|21
+Vault of Champions|trc|576
+Rite of Ascension|trc|103
+Kurn, Son of Mogh|trc|60
+Tom Paris, Risk-Taker|trc|105
+Sickbay|trk|268
+Vengeance Mission|trk|136
+Klingon Warrior|ttrk|4
+Desolate Lighthouse|trc|523
+Mutavault|trc|542
+Borg Scout Sphere|trc|36
+Stonespeaker Crystal|trc|500
+Mind Stone|trc|497
+Rampant Growth|trc|468
+Neelix, Moral Support|trk|209
+La Forge, Thoughtful as Ever|trc|188
+Dominion Infiltration|trk|380
+Exotic Orchard|trc|528
+Encounter the Unknown|trk|381
+Voq, Torchbearer|trc|63
+Khan, Despot by Design|trk|419
+Ponder|trc|440
+Starfleet Security // Starfleet Security|atrk|9
+La Forge, Thoughtful as Ever // La Forge, Thoughtful as Ever|atrc|9
+Assimilation Assessor|trc|56
+Reconnaissance Partition|trc|119
+Captain James T. Kirk // Captain James T. Kirk|atrk|7
+Q, Your Illustrious Host // Q, Your Illustrious Host|atrc|8
+Unwinding Clock|trc|510
+Red Alert!|trk|169
+Sodden Verdure|trc|561
+Sunpetal Grove|trc|565
+Warleader's Call|trc|483
+Reliquary Tower|trc|551
+Battle of Wolf 359|trc|203
+Chekov and McCoy // Chekov and McCoy|atrc|4
+Officer|ttrk|8
+Arcum Dagsson|sds|7
+U.S.S. Enterprise-E, Sovereign|trc|34
+Duelist's Heritage|trc|422
+Lt. Arex, Ever-Adapting|trc|98
+Starfleet Spanner Jockey|trk|81
+Assimilate the Wounded|trc|55
+Will Riker, First in the Field // Will Riker, First in the Field|atrk|24
+Professional Face-Breaker|trc|453
+Exploration|trc|461
+Beast Within|trc|459
+Deanna Troi, Psychic Counsel|trk|11
+Rishkar, Peema Renegade|sds|14
+I.K.S. Negh'Var, Imperial Flagship|trc|113
+Mugato // Mugato|atrk|14
+Genesis Wave|sld|2752
+Unification|trc|107
+Ensign Harry Kim, Operations|trc|15
+Perilous Landscape|trc|546
+Thada Adel, Acquisitor|sds|5
+Voice of Victory|pwcs|2026-5
+Toxic Deluge|trc|448
+Wrath of God|trc|433
+Colossal Clone Master|trc|38
+Brainstorm|trc|434
+Nog, Ambitious Cadet // Nog, Ambitious Cadet|atrk|16
+Captain Janeway, Endgame|trc|84
+Talisman of Creativity|trc|504
+Tenacious Drone|trk|133
+U.S.S. Enterprise-C, Time-Tossed|trc|126
+Shattered Landscape|trc|557
+Beast|ttrc|4
+New Planet|ttrk|27
+Tranquil Landscape|trc|573
+Pattern Buffer Preservation|trk|123
+McCoy, Not a Bricklayer|trc|210
+Vivien Reid|pw27|1
+Arcane Sanctum|trc|513
+Spock, Always Your Friend // Spock, Always Your Friend|atrk|17
+Pah-Wraith|trk|160
+Clue|ttrk|22
+Commander William Riker|trc|207
+Sulu, Heroic Helmsman|trc|185
+Valorous Stance|trc|431
+Radiant Summit|trc|549
+Sarek, Federation Ambassador|trk|425
+Borg Queen, One Who Is Many // Borg Queen, One Who Is Many|atrk|38
+Spire of Industry|trc|562
+Kes, Evolving Telepath|trc|45
+Worf, Honor-Bound Warrior // Worf, Honor-Bound Warrior|atrk|25
+Dominion Assault Force|trk|194
+Pongify|trc|441
+Hull Breach|sds|18
+Austere Command|trc|418
+Weatherlight|sld|2743
+Commander William Riker|trc|91
+Borg Incursion|trc|12
+Rom and Leeta, Unlikely Pair|trc|76
+Loot, Exuberant Explorer|sds|13
+Data, Exploring Humanity|trc|40
+Farseek // Farseek|atrk|46
+Cloak and Phaser|trk|49
+Infinite Diversity|trk|361
+Illusionist's Gambit|sld|2750
+Heroic Intervention|trc|465
+Astute Terraformer|trk|184
+Spatial Anomaly|trk|296
+Balance of Terror|trc|10
+Clue|ttrk|21
+Rules of Acquisition|trk|78
+Merciful Mandate|trc|25
+Plains|sld|2754
+Vanquish the Horde|trc|432
+Astral Cornucopia|trc|486
+Valorous Stance // Valorous Stance|atrk|44
+Overflow Submatrix|trk|377
+Port Town|trc|547
+Temple of Malice|trc|567
+Dragonskull Summit|trc|524
+Thirst for Knowledge|trc|443
+Final Frontier|trk|198
+Beverly Crusher, Ship's Doctor|trc|11
+Flare of Fortitude|sds|2
+Class-4 Tactical Cube|trc|110
+Enterprise NX-01|trk|58
+Dominion Infiltration|trk|147
+Indelicate Healer|trc|19
+Boarding Action|trk|139
+Seaside Citadel|trc|556
+Fetid Pools|trc|530
+Swiftfoot Boots|trc|501
+Glory to the Empire!|trc|68
+Ferocious Colonist|trc|65
+Cmdr. Troi, Outgoing Empath // Cmdr. Troi, Outgoing Empath|atrk|36
+The Destruction of Praxis|trk|103
+Talon Gates of Madara|sds|28
+Planet Killer|trc|117
+Return to Dust|trc|427
+Eclipsed Steppe|trc|526
+The Best of Both Worlds|trc|83
+Pavel Chekov, First Posting|trc|101
+Faithful Mending|trc|473
+Drivnod, Carnage Dominus|sds|10
+Vic Fontaine, One Night Only|trc|108
+Bruvac the Grandiloquent|sds|8
+David and Carol Marcus, Creators|trk|420
+Zefram Cochrane, Warp Pioneer|trk|90
+Saru, Unthreatened|trk|212
+Frantic Search|trc|438
+Swords to Plowshares|trc|429
+Austere Command // Austere Command|atrk|43
+Võx, Child of the Collective|trc|54
+Grand Nagus Zek|trk|112
+Kambal, Profiteering Mayor|sld|2740
+Vexing Drone // Vexing Drone|atrk|40
+Dominion Infiltration|trk|349
+Path of Ancestry|trc|545
+Plains|trk|559
+Q, Your Illustrious Host|trc|187
+Deanna Troi, Psychic Counsel|trk|365
+Talisman of Dominance|trc|505
+Training Center|trc|572
+D'Ghor Bloodletter // D'Ghor Bloodletter|atrk|4
+Planetary Bombardment|trk|162
+Captain Jean-Luc Picard|trk|1701D
+Dispatch|trc|421
+Growth Spiral|trc|476
+Harmonize|trc|464
+Lieutenant Nyota Uhura|trc|46
+Inti, Seneschal of the Sun|sld|2739
+Disallow|trc|436
+Scute Swarm|trc|470
+Dathon, His Heart Open|trk|388
+Scattered Groves|trc|553
+Concerted Effort|trc|420
+Ambassador K'Ehleyr|trc|9
+Ertai Resurrected|sds|20
+Infinite Diversity|trk|382
+Emergency Holographic Crew|trk|55
+Maturation Chamber|trc|24
+Stella Lee, Wild Card|sds|25
+Shore Leave Planet|trc|130
+Own the Day|trc|73
+David and Carol Marcus, Creators|trk|193
+Class-F Shuttlecraft|trk|259
+Federation Resupply|trk|18
+Morphic Pool|trc|540
+Branching Timeline // Branching Timeline|atrk|11
+Canyon Slough|trc|516
+Terramorphic Expanse|trc|571
+Consider the Prime Directive // Consider the Prime Directive|atrk|1
+Fleet Captain Christopher Pike|trc|41
+Data, Professor of Humanities|trc|189
+Officer|ttrk|14
+Officer|ttrk|13
+Foreboding Ruins|trc|531
+Brazen Bluff|trk|140
+Lieutenant Hikaru Sulu|trc|80
+Encounter the Unknown|pf26|18
+L'Rell, Fierce Visionary // L'Rell, Fierce Visionary|atrk|33
+Decree of Pain|sds|9
+Rain-Slicked Copse|trc|550
+Will Riker, First in the Field|trk|385
+Guardian Project|trc|463
+Uhura, Xenolinguist|trc|182
+Fabled Passage|trc|529
+Tasha Yar, Out of Time|trk|176
+Queen's Diamond|trc|118
+Talisman of Progress|trc|508
+Transwarp Hub|trc|52
+Borg|ttrk|19
+The Naked Time|trk|159
+Insect|ttrc|5
+Starfleet Security|trk|173
+Sulu, Heroic Helmsman // Sulu, Heroic Helmsman|atrc|6
+Grilka, Widowed Warrior|trc|70
+Mogis, God of Slaughter|sds|26
+Wesley Crusher, Starfleet Cadet|trk|374
+Lightning Greaves|trc|496
+Blood-Sport Champion|trc|58
+Academy Instructor|trk|137
+Borg|ttrk|20
+Painful Truths|trc|447
+Reg Barclay, Fidgety Fantasist|trc|102
+Talisman of Hierarchy|trc|506
+Dr. Leonard "Bones" McCoy|trk|558
+Tal Shiar Analyst|trk|174
+Galvanizing Tenor|trc|67
+Khan, Despot by Design // Khan, Despot by Design|atrk|30
+S.S. Botany Bay|trc|120
+Optimization Annex|trc|48
+Right of Vengeance|trc|27
+Nomad Outpost|trc|544
+U.S.S. Prometheus, Prototype|trc|128
+Nature's Lore|trc|467
+Genesis Device|trk|200
+Jefferies Tube|trc|114
+Supplementation Node|trc|31
+U.S.S. Defiant, Mirror Migrant|trc|124
+Nog, Ambitious Cadet|trk|351
+Evolving Wilds|trc|527
+Shineshadow Snarl|trc|558
+Sisay, Weatherlight Captain|sds|4
+Tasha Yar, Out of Time|trk|518
+Tatyova, Benthic Druid|sds|17
+Organic Avulsion Unit // Organic Avulsion Unit|atrk|23
+Fractured Identity|trc|475
+Hedron Archive|trc|492
+Make It So|trk|71
+On the Shoulders of Giants|trc|47
+Sela, Tal Shiar Paradox|trk|379
+Disrupt Decorum|trc|452
+Lieutenant Commander Data // Lieutenant Commander Data|atrk|22
+Data, Exploring Humanity|trc|202
+Hugh, First of Many|trc|94
+Gift of Perfection|trc|44
+Starbase Yorktown // Starbase Yorktown|atrk|52
+U.S.S. Cerritos, Following Up|trk|272
+Rok-Tahk, Budding Scientist|trk|211
+Khan, Engineered Evil // Khan, Engineered Evil|atrk|49
+Captain Kirk, Boldly Going // Captain Kirk, Boldly Going|atrk|35
+Arcane Signet|trc|485
+Chancellor Gorkon|trc|86
+Mountain|sld|2757
+Chief Kyle, Transporter Tech|trc|87
+Will Riker, First in the Field // Will Riker, First in the Field|atrk|10
+Reclamation Specialist|trc|62
+Gul Dukat, Colonial Prefect|trk|113
+Dr. Leonard "Bones" McCoy // Dr. Leonard "Bones" McCoy|atrk|31
+Alexander, Ship's Fool|trc|81
+Nyota Uhura, Communications|pf26|19
+Cmdr. Troi, Outgoing Empath|trc|89
+Wayfarer's Bauble|trc|511
+Officer|ttrk|9
+Artificial Anomaly|trk|276
+Test of Identity|trk|177
+Commander Raffi Musiker|trk|100
+Talisman of Indulgence|trc|507
+Oberth-Class Starship|trk|26
+Drowned Catacomb|trc|525
+Hull Breach // Hull Breach|atrk|50
+Tempered Steel|trc|430
+De-evolve|trk|104
+Thrasios, Triton Hero|sld|2742
+Savvy Profiteer|trk|171
+Abrade|trc|449
+Transporter Malfunction|trk|178
+One, Borg Evolved|trc|100
+Ni'Var Science Academy|trk|333
+M'Ress, Crew Coordinator|trc|26
+Melkotian Adjudicator|trk|73
+Photosynthetic Physician|trk|210
+Gnarling Targ|trc|69
+Locutus of Borg // Locutus of Borg|atrk|42
+Scorched Geyser|trc|554
+Jurati, Cordial Queen|trc|95
+Ancient Greenwarden|trc|457
+Isshin, Two Heavens as One|sds|19
+Anguished Unmaking|trc|472
+Forsaken Monument|trc|491
+Combadge|trk|260
+Isolinear Processor|trk|266
+Night's Whisper|trc|446
+Battlefield Forge|trc|514
+Riku of Many Paths|sds|23
+Imperial Hullbreachers|trc|18
+Buried Alive|sld|2751
+Giant Space Amoeba|trc|43
+Cryptic Command|trc|435
+Janice Rand, Essential Aide|trc|79
+Collation Trimatrix|trk|98
+Glittering Massif|trc|536
+Will Riker, First in the Field|trk|179
+Island // Island|atrk|20
+Sarek, Federation Ambassador|trk|251
+Wesley Crusher, Starfleet Cadet|trk|89
+MACO Strike Team|trk|471
+Culber and Stamets, Star-Crossed|trk|191
+Kai Winn, Faithless Leader|trk|118
+Empress Galina|sds|6
+Stratagem Emulator|trc|30
+The Immortal Sun|trc|495
+Return of the Wildspeaker|sld|921
+Ghost of Illyria|trk|20
+Encounter the Unknown|trk|148
+Ambulatory Reactor|trc|35
+Choked Estuary|trc|517
+Tuvok, Chief Tactical Officer|trc|53
+Sulu, Space Swashbuckler|trk|37
+Sulu, Space Swashbuckler // Sulu, Space Swashbuckler|atrk|27
+Klingon Warrior|ttrk|3
+Spacecraft Illusion|ttrc|7
+The Beacon of Kahless|trc|64
+Chronomantic Escape|trc|419
+Chief Montgomery Scott|trc|88
+K'Vort-Class Raider|trc|116
+Kor, Cause of Vengeance|trc|96
+Spock, Voice of Reason|trc|181
+Sulfur Falls|trc|563
+Officer|ttrk|7
+Amanda Grayson, Logic's Link|trc|77
+Scotty, Chief Engineer|trc|184
+Commander's Sphere|trc|487
+Grand Crescendo|trc|423
+Collective Override|trc|90
+World at War|trc|456
+Silas Renn, Seeker Adept|sld|2741
+The Needs of the Many|trk|405
+Spock, Voice of Reason // Spock, Voice of Reason|atrc|2
+Terminate|trc|481
+Swamp|sld|2756
+Rite of Oblivion|trc|478
+Shuttlecraft Galileo|trc|28
+Assembly Specialist|trk|4
+Romulan|ttrk|2
+H.M.S. Bounty, Unlikely Timeship|trk|551
+Geordi La Forge, Innovator // Geordi La Forge, Innovator|atrk|34
+Dr. Pulaski, Cynical Clinician|trc|13
+Command Tower|trc|521
+Ape|ttrc|3
+Ni'Var Science Academy|trk|287
+Cultivate|trc|460
+Frostboil Snarl|trc|533
+Martok, Hero of the Empire|trc|23
+Gwyndala, the Progeny|trk|61
+The Promise of Kahless|trc|61
+Contaminated Landscape|trc|522
+Gabriel Lorca, Mirror Menace|trk|108
+Gowron, Eager for Battle // Gowron, Eager for Battle|atrk|32
+Scotty, Chief Engineer // Scotty, Chief Engineer|atrc|5
+Seven of Nine, Tertiary Adjunct|trc|50
+Nyota Uhura, Communications // Nyota Uhura, Communications|atrk|21
+Stray from History|trk|130
+U.S.S. Voyager, Lone Wanderer|trk|222
+Promise of Loyalty|trc|426
+Cleveland Booker, Empath // Cleveland Booker, Empath|atrk|15
+Alhammarret's Archive|trc|484
+Holo-Engineer|trk|201
+Vindicate|trc|482
+Umbral Expanse|trc|574
+Sunken Hollow|trc|564
+Heroic Intervention // Heroic Intervention|atrk|47
+Captain James T. Kirk // Captain James T. Kirk|atrk|29
+Fortified Village|trc|532
+Officer|ttrk|10
+Tireless Tracker|trc|471
+McCoy, Not a Bricklayer|trc|99
+Kang, Suspicious Captain|trc|71
+Lotus Cobra|trc|466
+Officer|ttrk|11
+Sam Kirk, Xenoanthropologist|trc|49
+Species 8472|trk|214
+Worf, Still Not Merry|trc|186
+Nog, Ambitious Cadet|trk|249
+Echo of Eons|trc|437
+Sarcophagus, Ship of the Dead|trk|170
+U.S.S. Stargazer, Here and There|trc|129
+The Guardian of Forever|trc|112
+Cryptic Command // Cryptic Command|atrk|45
+Shared Animosity|trc|454
+Klingon Warrior|ttrk|5
+Chain Reaction|trc|450
+Uhura, Xenolinguist // Uhura, Xenolinguist|atrc|3
+Treasure|ttrk|26
+Fracture|sld|2753
+Will Riker, Assuming Command // Will Riker, Assuming Command|atrk|39
+Qo'noS Quartermaster|trc|74
+Citizen|ttrc|6
+Troi, Winging It|trc|191
+Fugitive Listener|trk|107
+Furycalm Snarl|trc|534
+Deliver from Chaos|trc|93
+Hinterland Harbor|trc|537
+U.S.S. Farragut, Bold Explorer|trc|127
+Decree of Pain // Decree of Pain|atrk|48
+Wrath of the Skies|sld|2748
+Phyrexian Tower|sds|29
+Armus, Skin of Evil|trk|91
+Jhoira, Weatherlight Captain|sds|21
+Spatial Anomaly // Spatial Anomaly|atrk|18
+Dr. McCoy, Surly Surgeon // Dr. McCoy, Surly Surgeon|atrk|26
+Negate|trc|439
+Stable Wormhole|trk|215
+Klingon Warrior Token // Klingon Warrior Token|atrk|53
+The Needs of the Many|trk|25
+K't'inga-Class Battle Cruiser|trc|115
+T'Pring, Never Parted|trc|106
+Rogue's Passage|trc|552
+Type-03 Borg Vessel|trc|33
+Troi, Winging It // Troi, Winging It|atrc|12
+The Destruction of Praxis|trk|414
+Captain Janeway, Endgame|trc|205
+Suus Mahna Practitioner|trk|84
+Curzon Dax, Bound by Blood|trc|92
+Sela, Tal Shiar Paradox|trk|128
+Torbran, Thane of Red Fell|sds|12
+Path to Exile|trc|425
+B'Elanna Torres, Scrapper|trc|82
+Extraction Integrant|trc|59
+Vineglimmer Snarl|trc|577
+Q Continuum|trk|290
+Temple of the False God|trc|570
+Forest|sld|2758
+Co-Option Adjutant|trc|39
+Thoughtcast|trc|444
+De-evolve // De-evolve|atrk|5
+Open Communications // Open Communications|atrk|2
+Talisman of Conviction|trc|503
+Bitter Triumph|trc|445
+Porthos Token // Porthos Token|atrk|54
+Academy Ruins|trc|512
+Murf|ttrk|16
+Temporal Anomaly|trk|302
+Sen Triplets|sds|16
+Glacial Fortress|trc|535
+Fevered Visions|trc|474
+Emergency Regeneration|trc|14
+Skycloud Expanse|trc|559
+Copy|ttrc|1
+Federation Resupply|trk|404
+Kor, Cause of Vengeance|trc|208
+Temple of Mystery|trc|568
+Data, Professor of Humanities // Data, Professor of Humanities|atrc|10
+Officer|ttrk|6
+Worf, Son of Mogh|trc|109
+H.M.S. Bounty, Unlikely Timeship|trk|63
+Illusion|ttrk|24
+Howling Mine|trc|494
+Neuroflux Heirloom|ttrk|25
+Dr. Leonard "Bones" McCoy|trk|197
+Officer|ttrk|12
+Commandeer|sld|2749
+Dr. Leonard "Bones" McCoy|trk|421
+Canopy Vista|trc|515
+Genesis Device|trk|422
+Prairie Stream|trc|548
+Vulcan Mind-Meld|trk|88
+Food|ttrk|23
+Thrill of Possibility|trc|455
+Farseek|trc|462
+U.S.S. Excelsior, Cutting Edge|trk|44
+Kirk, Man of Action // Kirk, Man of Action|atrc|1
+The Unicomplex // The Unicomplex|atrk|19
+Thought Vessel|trc|509
+Shizo, Death's Storehouse|sds|30
+Mystic Monastery|trc|543
+Underground River|trc|575
+Skullclamp|trc|498
+Grilka, Widowed Warrior|trc|204
+Tell Me What You See|trk|132
+Transporter Malfunction|trk|357
+Ro Laren, Double Agent|trc|75
+Darksteel Plate|trc|488
+Sword of Light and Shadow|trc|502
+Command Beacon|trc|520
+Ruinous Ultimatum|trc|479
+Door of Destinies|trc|489
+Loran of the Third Path|trc|424
+Sulu, Space Swashbuckler|trk|356
+Satyr Wayfinder|trc|469
+Gaseous Anomaly|trk|284
+Pest Control|trc|477
+Worm|ttrk|18
+Coastal Peak|trc|519
+Herald's Horn|trc|493
+U.S.S. Defiant, Tough Little Ship|trc|125
+Q Continuum|trk|334
+Isolated Chapel|trc|539
+The Measure of a Man|trk|23
+Spock, Mirror Malefactor // Spock, Mirror Malefactor|atrk|51
+Targ Wrangler|trk|175
+Korok, Liberated Rage|trc|22
+Chekov and McCoy|trc|183
+Sins of the Father|trc|104
+Tal Shiar Operative|trk|131
+Dr. Leonard "Bones" McCoy // Dr. Leonard "Bones" McCoy|atrk|13
+The Caretaker|trk|47
+Warp Speed|trk|387
+Subspace Anomaly|trk|300
+Captain Sisay|sds|22
+Captain Jonathan Archer // Captain Jonathan Archer|atrk|12
+Porthos|ttrk|17
+Infinite Diversity // Infinite Diversity|atrk|8
+Tribble|ttrc|2
+Temple of Plenty|trc|569
+Combat Celebrant|trc|451
+Smoldering Marsh|trc|560
+Tribble Cluster|trc|32
+Sun Titan|trc|428
+Kirk, Man of Action|trc|180
+Genesis Effect|trk|151
+Jean-Luc, Mon Capitaine // Jean-Luc, Mon Capitaine|atrc|11
+Elim Garak, Simple Tailor // Elim Garak, Simple Tailor|atrk|6
+Dathon, His Heart Open|trk|233
+Augur of Autumn|trc|458
+Ezri Dax, Newly Joined|trc|16
+Direct Hit // Direct Hit|atrk|41
+Deep Space Scan|pw26|24
+Mikaeus, the Lunarch|sds|1
+Battle-Scarred Survivalist // Battle-Scarred Survivalist|atrk|3
+Clifftop Retreat|trc|518
+Sea of Clouds|trc|555
+Temple of Enlightenment|trc|566
+Jean-Luc, Mon Capitaine|trc|190
+Chief Miles O'Brien|trc|37
+Irrigated Farmland|trc|538
+Everflowing Chalice|trc|490
+Gagh Slinger|trc|66
+Worf, Still Not Merry // Worf, Still Not Merry|atrc|7
+Temporal Tribulation|trc|51
+Starship Enterprise // Starship Enterprise|atrk|37
+Mosswort Bridge|trc|541
+Captain Kirk, Boldly Going|trc|206
+Andromedan Automatons|trk|2
+Sol Ring|trc|499
+Khan, Despot by Design|trk|155
+Reality Shift|trc|442
+Warp Speed|trk|223
+Vengeance Mission|trk|430
+Island|sld|2755
+Battle of Wolf 359|trc|57
