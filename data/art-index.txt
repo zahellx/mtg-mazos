@@ -55724,3 +55724,18 @@ Warp Speed|trk|223
 Vengeance Mission|trk|430
 Island|sld|2755
 Battle of Wolf 359|trc|57
+Spock, Always Your Friend|trk|331
+Command Tower|sld|7179
+Elemental|sld|2906
+Balefire Dragon|sld|2902
+Big Score|sld|2903
+Sword of Truth and Justice|sld|2905
+Double-Faced Substitute Card|smsh|1
+Young Pyromancer|sld|2904
+Terminate|slc|84
+Nyota Uhura, Communications|trk|327
+Dr. Leonard "Bones" McCoy|trk|329
+Shorecomber Crab|ana|36
+Scotty, Miracle Worker|trk|328
+Phyrexian Minion|sld|2446
+Kirk, Commanding Officer|trk|330
