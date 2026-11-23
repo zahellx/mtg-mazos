@@ -55801,3 +55801,25 @@ Harbinger of the Seas|pspl|15
 Crucible of Worlds|nac|365
 Tecton, Malignant Ruin|nau|410
 Island|slz|370
+Ornithopter|sld|7212
+Hedge Shredder|sld|2928
+Cultivator's Caravan|sld|2929
+Paul Atreides, Ducal Heir|sld|2912
+Muad'Dib, Prophet Foretold|sld|2918
+Weathered Wayfarer|sld|2921
+Darksteel Forge|sld|2930
+Padishah Emperor Shaddam IV|sld|2914
+Mohiam, Imperial Truthsayer|sld|2917
+Princess Irulan Corrino|sld|2919
+Wurm|sld|2925
+Chani, Blade of Sietch Tabr|sld|2916
+Baron Vladimir Harkonnen|sld|2915
+Reverend Mother Jessica|sld|2913
+Quicksilver Amulet|sld|2924
+Shai-Hulud|sld|2920
+Revel in Riches|sld|2927
+Treasure|sld|2931
+Blackblade Reforged|sld|2923
+Sandwurm Convergence|sld|2922
+Halo Fountain|sld|2926
+Reliquary Tower|sld|926
