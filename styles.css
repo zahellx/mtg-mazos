@@ -66,7 +66,8 @@ main { padding: 14px 16px 40px; max-width: 820px; margin: 0 auto; }
   margin: -14px 0 -14px -14px; padding-left: 4px; font-size: 20px; color: var(--muted);
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
 }
-.deck-card.dragging { opacity: .85; border-color: var(--accent); border-style: solid; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+.deck-placeholder { border: 2px dashed var(--accent); border-radius: 14px; background: rgba(255,255,255,.03); }
+.deck-card.dragging { transform: scale(1.02); border-color: var(--accent); border-style: solid; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 .deck-card.dragging .drag-handle { cursor: grabbing; color: var(--accent); }
 #reorderBtn.active { border-color: var(--accent); color: var(--accent); }
 .deck-card .info { flex: 1; min-width: 0; }

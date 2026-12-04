@@ -101,44 +101,57 @@ function applyVisibleOrder(newVisible) {
 }
 
 // Arrastrar un mazo por su asa ☰ (ratón y dedo, con Pointer Events).
+// El mazo se despega y flota bajo el dedo; un hueco marca dónde caerá al soltar.
+// Los eventos se escuchan en window: al mover nodos el navegador suelta la captura del puntero.
 function startDeckDrag(e, el, grid) {
   e.preventDefault();
-  const handle = e.currentTarget;
-  handle.setPointerCapture(e.pointerId);
-  el.classList.add("dragging");
-  let lastY = e.clientY, lastX = e.clientX;
+  const rect = el.getBoundingClientRect();
+  const offX = e.clientX - rect.left, offY = e.clientY - rect.top;
+  let lastX = e.clientX, lastY = e.clientY;
   const before = [...grid.children].map((c) => c.dataset.name).join("|");
 
+  const ph = document.createElement("div");
+  ph.className = "deck-placeholder";
+  ph.style.height = rect.height + "px";
+  grid.insertBefore(ph, el);
+  document.body.appendChild(el);
+  Object.assign(el.style, { position: "fixed", left: rect.left + "px", top: rect.top + "px",
+    width: rect.width + "px", zIndex: 1000, pointerEvents: "none", margin: 0 });
+  el.classList.add("dragging");
+
   const place = () => {
-    // Carta bajo el dedo (la que se arrastra no cuenta).
-    el.style.pointerEvents = "none";
-    const over = document.elementFromPoint(lastX, lastY)?.closest(".deck-card");
-    el.style.pointerEvents = "";
-    if (!over || over === el || over.parentNode !== grid) return;
+    el.style.left = lastX - offX + "px";
+    el.style.top = lastY - offY + "px";
+    const over = document.elementFromPoint(lastX, lastY)?.closest(".deck-card, .deck-placeholder");
+    if (!over || over === ph || over.parentNode !== grid) return;
     const r = over.getBoundingClientRect();
-    const after = lastY > r.top + r.height / 2;
-    grid.insertBefore(el, after ? over.nextSibling : over);
+    const twoCols = getComputedStyle(grid).gridTemplateColumns.split(" ").length > 1;
+    const after = twoCols ? lastX > r.left + r.width / 2 : lastY > r.top + r.height / 2;
+    grid.insertBefore(ph, after ? over.nextSibling : over);
   };
   // Autodesplazamiento cerca de los bordes, para llegar arriba/abajo del todo.
   const scroller = setInterval(() => {
-    const edge = 70, h = window.innerHeight;
-    const dy = lastY < edge ? -12 : lastY > h - edge ? 12 : 0;
+    const edge = 80, h = window.innerHeight;
+    const dy = lastY < edge ? -14 : lastY > h - edge ? 14 : 0;
     if (dy) { window.scrollBy(0, dy); place(); }
   }, 16);
 
-  const move = (ev) => { lastX = ev.clientX; lastY = ev.clientY; place(); };
+  const move = (ev) => { ev.preventDefault(); lastX = ev.clientX; lastY = ev.clientY; place(); };
   const end = () => {
     clearInterval(scroller);
-    handle.removeEventListener("pointermove", move);
-    handle.removeEventListener("pointerup", end);
-    handle.removeEventListener("pointercancel", end);
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", end);
+    window.removeEventListener("pointercancel", end);
     el.classList.remove("dragging");
+    el.removeAttribute("style");
+    grid.insertBefore(el, ph);
+    ph.remove();
     const names = [...grid.children].map((c) => c.dataset.name);
     if (names.join("|") !== before) applyVisibleOrder(names);
   };
-  handle.addEventListener("pointermove", move);
-  handle.addEventListener("pointerup", end);
-  handle.addEventListener("pointercancel", end);
+  window.addEventListener("pointermove", move, { passive: false });
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
 }
 
 const isProxy = (deckName, card) => !!(proxies[deckName] && proxies[deckName][card]);
