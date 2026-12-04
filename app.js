@@ -6,6 +6,7 @@ const COLLECTION_DATA_KEY = "mtg-collection-data-v1"; // {byName, deckFolders, p
 const ORDERS_KEY = "mtg-orders-v1";           // {cardName: true} cartas pedidas
 const CARDMARKET_KEY = "mtg-cardmarket-v1";   // {cardName: qty} lista para comprar en Cardmarket
 const PROXIES_KEY = "mtg-proxies-v1";         // {deckName: {cardName: true}} proxies por mazo
+const DECK_ORDER_KEY = "mtg-deck-order-v1";   // [deckName] orden manual de la lista de mazos
 
 let decksData = null;       // { generatedAt, decks: [{name, manaboxFolder, commander, cards:[{name, quantity, type}]}] }
 let collection = {};        // cardName -> copias poseídas (total, todos los binders no-list)
@@ -20,6 +21,8 @@ let selected = new Set();   // selección actual en la vista "Faltan"
 let selectionMode = false;  // true tras mantener pulsado: los taps seleccionan
 let activeFilters = new Set(); // filtros de estado activos (botones-contador)
 let currentDeck = null;
+let deckOrder = [];         // [deckName] orden elegido por el usuario (los que más juega arriba)
+let reorderMode = false;    // true: la lista muestra ⤒ ▲ ▼ en vez de abrir el mazo
 
 // ── Utilidades ──────────────────────────────────────────────────────────────
 const $ = (id) => document.getElementById(id);
@@ -39,6 +42,8 @@ function loadCollection() {
   try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || {}; } catch { orders = {}; }
   try { cardmarket = JSON.parse(localStorage.getItem(CARDMARKET_KEY)) || {}; } catch { cardmarket = {}; }
   try { proxies = JSON.parse(localStorage.getItem(PROXIES_KEY)) || {}; } catch { proxies = {}; }
+  try { deckOrder = JSON.parse(localStorage.getItem(DECK_ORDER_KEY)) || []; } catch { deckOrder = []; }
+  if (!Array.isArray(deckOrder)) deckOrder = [];
   buildPrintingsIndex();
 }
 
@@ -69,6 +74,73 @@ function saveProxies() {
   localStorage.setItem(PROXIES_KEY, JSON.stringify(proxies));
   if (window.mtgSync) window.mtgSync.afterImport();
 }
+function saveDeckOrder() {
+  localStorage.setItem(DECK_ORDER_KEY, JSON.stringify(deckOrder));
+  if (window.mtgSync) window.mtgSync.afterImport();
+}
+// Todos los mazos en el orden manual. Los que aún no tienen sitio (mazos nuevos,
+// o si nunca se ha ordenado) van al final con el criterio de antes: más faltantes primero.
+function orderedDecks() {
+  const pos = new Map(deckOrder.map((n, i) => [n, i]));
+  const rest = (a, b) => (deckMissingCount(b) || 0) - (deckMissingCount(a) || 0) || a.name.localeCompare(b.name);
+  return decksData.decks.slice().sort((a, b) => {
+    const pa = pos.has(a.name), pb = pos.has(b.name);
+    if (pa && pb) return pos.get(a.name) - pos.get(b.name);
+    if (pa !== pb) return pa ? -1 : 1;
+    return rest(a, b);
+  });
+}
+// Guarda el nuevo orden de los mazos visibles. Los que están ocultos por la búsqueda
+// o las etiquetas no se mueven: los visibles se recolocan en los huecos que ya ocupaban.
+function applyVisibleOrder(newVisible) {
+  const all = orderedDecks().map((d) => d.name);
+  const vis = new Set(newVisible);
+  let k = 0;
+  deckOrder = all.map((n) => (vis.has(n) ? newVisible[k++] : n));
+  saveDeckOrder();
+}
+
+// Arrastrar un mazo por su asa ☰ (ratón y dedo, con Pointer Events).
+function startDeckDrag(e, el, grid) {
+  e.preventDefault();
+  const handle = e.currentTarget;
+  handle.setPointerCapture(e.pointerId);
+  el.classList.add("dragging");
+  let lastY = e.clientY, lastX = e.clientX;
+  const before = [...grid.children].map((c) => c.dataset.name).join("|");
+
+  const place = () => {
+    // Carta bajo el dedo (la que se arrastra no cuenta).
+    el.style.pointerEvents = "none";
+    const over = document.elementFromPoint(lastX, lastY)?.closest(".deck-card");
+    el.style.pointerEvents = "";
+    if (!over || over === el || over.parentNode !== grid) return;
+    const r = over.getBoundingClientRect();
+    const after = lastY > r.top + r.height / 2;
+    grid.insertBefore(el, after ? over.nextSibling : over);
+  };
+  // Autodesplazamiento cerca de los bordes, para llegar arriba/abajo del todo.
+  const scroller = setInterval(() => {
+    const edge = 70, h = window.innerHeight;
+    const dy = lastY < edge ? -12 : lastY > h - edge ? 12 : 0;
+    if (dy) { window.scrollBy(0, dy); place(); }
+  }, 16);
+
+  const move = (ev) => { lastX = ev.clientX; lastY = ev.clientY; place(); };
+  const end = () => {
+    clearInterval(scroller);
+    handle.removeEventListener("pointermove", move);
+    handle.removeEventListener("pointerup", end);
+    handle.removeEventListener("pointercancel", end);
+    el.classList.remove("dragging");
+    const names = [...grid.children].map((c) => c.dataset.name);
+    if (names.join("|") !== before) applyVisibleOrder(names);
+  };
+  handle.addEventListener("pointermove", move);
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+}
+
 const isProxy = (deckName, card) => !!(proxies[deckName] && proxies[deckName][card]);
 function ownedOf(name) {
   // ManaBox a veces guarda caras dobles como "A // B"; probamos el nombre completo y la cara frontal.
@@ -331,11 +403,10 @@ function renderDecksInner(filter = "") {
     return;
   }
   const f = norm(filter);
-  const decks = decksData.decks
+  const decks = orderedDecks()
     .filter((d) => !f || norm(d.name).includes(f))
-    .filter((d) => !activeTagFilters.size || (d.tags || []).some((t) => activeTagFilters.has(t)))
-    .slice()
-    .sort((a, b) => (deckMissingCount(b) || 0) - (deckMissingCount(a) || 0) || a.name.localeCompare(b.name));
+    .filter((d) => !activeTagFilters.size || (d.tags || []).some((t) => activeTagFilters.has(t)));
+  grid.classList.toggle("reordering", reorderMode);
 
   for (const deck of decks) {
     const cnt = hasCollection() ? deckCounts(deck) : null; // null = sin colección importada
@@ -367,7 +438,17 @@ function renderDecksInner(filter = "") {
         ${dtags}
       </div>
       ${badge}`;
-    el.onclick = () => openDeck(deck);
+    el.dataset.name = deck.name;
+    if (reorderMode) {
+      const h = document.createElement("div");
+      h.className = "drag-handle";
+      h.title = "Arrastra para colocar el mazo";
+      h.textContent = "☰";
+      h.onpointerdown = (e) => startDeckDrag(e, el, grid);
+      el.prepend(h);
+    } else {
+      el.onclick = () => openDeck(deck);
+    }
     grid.appendChild(el);
   }
 }
@@ -1121,6 +1202,12 @@ async function init() {
     if (currentDeck || !$("priceView").classList.contains("hidden")) goHome();
   });
   $("deckSearch").oninput = (e) => renderDecks(e.target.value);
+  $("reorderBtn").onclick = () => {
+    reorderMode = !reorderMode;
+    $("reorderBtn").textContent = reorderMode ? "✓ Hecho" : "↕️ Ordenar";
+    $("reorderBtn").classList.toggle("active", reorderMode);
+    renderDecks($("deckSearch").value);
+  };
   $("cardSearch").oninput = () => renderDeckTab();
   $("basicsToggle").onchange = () => renderDeckTab();
   $("selectAllBtn").onclick = toggleSelectAll;
