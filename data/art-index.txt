@@ -55823,3 +55823,8 @@ Blackblade Reforged|sld|2923
 Sandwurm Convergence|sld|2922
 Halo Fountain|sld|2926
 Reliquary Tower|sld|926
+Idolized|sld|7193
+Idolized|sld|7194
+Sol Ring|slp|59
+Idolized|sld|7192
+Double-Faced Substitute Card|stla|1
