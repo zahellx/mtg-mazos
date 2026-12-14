@@ -55828,3 +55828,7 @@ Idolized|sld|7194
 Sol Ring|slp|59
 Idolized|sld|7192
 Double-Faced Substitute Card|stla|1
+Hazezon, Shaper of Sand|sld|7211
+Persist|sld|7210
+Endless Sands|sld|7213
+Loxodon Warhammer|sld|919
