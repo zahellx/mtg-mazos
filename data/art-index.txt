@@ -55832,3 +55832,24 @@ Hazezon, Shaper of Sand|sld|7211
 Persist|sld|7210
 Endless Sands|sld|7213
 Loxodon Warhammer|sld|919
+Command Tower|sld|2610
+Whir of Invention|sld|2602
+Heroes of Bloomburrow|hho|26p
+Squirrel Nest|sld|2586
+Wrath of God|sld|2600
+Scurry of Squirrels|sld|2585
+Honored Dreyleader|sld|2584
+Swarmyard|sld|2588
+Court of Ambition|sld|2607
+Blue Elemental Blast|sld|2605
+Southport Keep|ph23|4
+Sol Ring|sld|2587
+Praetor's Grasp|sld|2606
+Idolized|sld|7195
+Decree of Pain|sld|2603
+Necropotence|sld|2609
+Infernal Grasp|sld|2608
+Red Elemental Blast|sld|2604
+Feldon's Candy Cane|hho|26
+Bolt Bend|sld|2601
+Druid's Call|sld|2583
