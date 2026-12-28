@@ -55853,3 +55853,10 @@ Red Elemental Blast|sld|2604
 Feldon's Candy Cane|hho|26
 Bolt Bend|sld|2601
 Druid's Call|sld|2583
+Solemn Simulacrum|sld|7200
+Command Tower|sld|7176
+Command Tower|sld|7177
+Voldaren Pariah // Abolisher of Bloodlines|sld|743
+Stuffy Doll|sld|7201
+Seam Rip|pwcs|2027-1
+Consult the Star Charts|pwcs|2027-2
