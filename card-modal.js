@@ -10,6 +10,12 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cache = {}; // sid|name -> objeto Scryfall
   const prices = {}; // scryfallId -> {n, f} precio EUR de esa edición
+  // El enlace de Scryfall lleva referrer/utm de afiliado; el cortafuegos de Cardmarket puede bloquearlo.
+  // Igual que hace el escáner: se quitan y queda el enlace limpio al producto.
+  const cleanCmUrl = (url) => {
+    try { const u = new URL(url); ["referrer", "utm_campaign", "utm_medium", "utm_source"].forEach((k) => u.searchParams.delete(k)); return u.toString(); }
+    catch (_) { return url; }
+  };
   const isSell = (b) => !!b && b.trim().toLowerCase() === "a vender";
   const eur = (v) => v.toFixed(2).replace(".", ",") + "€";
   const copyPrice = (p) => { const pr = prices[p.scryfallId]; return pr ? (p.foil ? (pr.f || pr.n) : (pr.n || pr.f)) : null; };
@@ -71,7 +77,7 @@
     const cost = card ? (card.mana_cost || (faces || []).map((f) => f.mana_cost).filter(Boolean).join("  //  ")) : "";
     const type = card ? (card.type_line || "") : "";
     const text = card ? (card.oracle_text || (faces || []).map((f) => `${f.name}\n${f.oracle_text || ""}`).join("\n\n—\n\n")) : "";
-    const cmUrl = card?.purchase_uris?.cardmarket || `https://www.cardmarket.com/en/Magic/Products/Search?searchString=${encodeURIComponent(name)}`;
+    const cmUrl = cleanCmUrl(card?.purchase_uris?.cardmarket || `https://www.cardmarket.com/en/Magic/Products/Search?searchString=${encodeURIComponent(name)}`);
     const sfUrl = card?.scryfall_uri || `https://scryfall.com/search?q=${encodeURIComponent('!"' + name + '"')}`;
     const actions = ctx.actions(name) || [];
     const loc = ctx.locations ? ctx.locations(name) : null;
