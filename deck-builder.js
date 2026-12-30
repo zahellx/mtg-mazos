@@ -32,7 +32,18 @@ const cardImgTag = (name) => {
   return `<img loading="lazy" data-name="${escapeHtml(name)}"${sid ? ` data-sid="${escapeHtml(sid)}"` : ""} src="${IMG_PLACEHOLDER}" alt="${escapeHtml(name)}" />`;
 };
 
+// Carpeta de ManaBox con lo que ya tienes apartado para vender.
+const SELL_BINDER = "a vender";
+const isSellBinder = (b) => !!b && b.trim().toLowerCase() === SELL_BINDER;
+// Copias de una carta en "a vender" (por carta; funciona aunque las ediciones no sepan su carpeta).
+function sellBinderQty(name) {
+  const alt = name.split(" // ")[0];
+  let q = 0;
+  for (const [b, cards] of Object.entries(binders)) if (isSellBinder(b)) q += cards[name] || (alt !== name ? cards[alt] || 0 : 0);
+  return q;
+}
 let printingsByName = {};
+let rawPrintsByName = {}; // nombre -> copias tal cual del CSV (sin agrupar), con su carpeta
 function loadCollection() {
   try { collection = JSON.parse(localStorage.getItem(COLLECTION_KEY)) || {}; } catch { collection = {}; }
   let prints = [];
@@ -44,11 +55,14 @@ function loadCollection() {
   try { proxies = JSON.parse(localStorage.getItem(PROXIES_KEY)) || {}; } catch { proxies = {}; }
   // Índice nombre -> printings que tienes (para foto de tu copia y "Versiones").
   printingsByName = {};
+  rawPrintsByName = {};
   for (const p of prints) {
+    if (p.scryfallId) (rawPrintsByName[p.name] = rawPrintsByName[p.name] || []).push(p);
     if (!p.scryfallId) continue;
     const arr = (printingsByName[p.name] = printingsByName[p.name] || []);
     const ex = arr.find((x) => x.scryfallId === p.scryfallId && x.foil === p.foil && (x.language || "") === (p.language || ""));
-    if (ex) ex.qty += p.qty; else arr.push({ ...p });
+    const sq = isSellBinder(p.binder) ? p.qty : 0; // copias de esta edición en la carpeta "a vender"
+    if (ex) { ex.qty += p.qty; ex.sellQty = (ex.sellQty || 0) + sq; } else arr.push({ ...p, sellQty: sq });
   }
 }
 // Líneas estilo Archidekt con printing exacto e idioma: "2x Nombre (set) 123 *F* [ES]".
@@ -96,8 +110,9 @@ function importCSV(text) {
   const h = rows[0].map(norm);
   const col = (...n) => { for (const x of n) { const i = h.indexOf(x); if (i >= 0) return i; } return -1; };
   const iName = col("name"), iQty = col("quantity"), iType = col("binder type"), iBinder = col("binder name");
+  const iFoil = col("foil"), iSet = col("set code", "set"), iCn = col("collector number"), iLang = col("language"), iSid = col("scryfall id"), iPrice = col("purchase price", "price");
   if (iName < 0 || iQty < 0) throw new Error("No encuentro columnas Name/Quantity. ¿Es un export de ManaBox?");
-  const byName = {}, folders = {}, binderMap = {}, poolMap = {};
+  const byName = {}, folders = {}, binderMap = {}, poolMap = {}, prints = [];
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]; const name = (r[iName] || "").trim(); if (!name) continue;
     const bt = iType >= 0 ? norm(r[iType] || "") : ""; if (bt === "list") continue;
@@ -106,12 +121,24 @@ function importCSV(text) {
     byName[name] = (byName[name] || 0) + qty;
     if (bt === "deck") { (folders[bn] = folders[bn] || {}); folders[bn][name] = (folders[bn][name] || 0) + qty; }
     else { poolMap[name] = (poolMap[name] || 0) + qty; const b = bn || "Sin carpeta"; (binderMap[b] = binderMap[b] || {}); binderMap[b][name] = (binderMap[b][name] || 0) + qty; }
+    // Edición exacta de cada copia y su carpeta (mismo formato que guarda "Mis Mazos").
+    const sid = iSid >= 0 ? (r[iSid] || "").trim() : "";
+    if (sid) prints.push({
+      scryfallId: sid, name, qty,
+      foil: iFoil >= 0 ? norm(r[iFoil] || "") === "foil" : false,
+      setCode: iSet >= 0 ? (r[iSet] || "").trim() : "",
+      collectorNumber: iCn >= 0 ? (r[iCn] || "").trim() : "",
+      language: iLang >= 0 ? (r[iLang] || "").trim().toUpperCase() : "",
+      purchasePrice: iPrice >= 0 ? parseFloat(r[iPrice]) || 0 : 0,
+      binder: bn || "Sin carpeta", binderType: bt,
+    });
   }
   collection = byName; deckFolders = folders; pool = poolMap;
   localStorage.setItem(COLLECTION_KEY, JSON.stringify(byName));
-  // Conserva printings previos (los escribe "Mis Mazos"); aquí solo actualizamos lo que usamos.
+  // Si el CSV no trae Scryfall ID, conserva las ediciones que hubiera.
   let prev = {}; try { prev = JSON.parse(localStorage.getItem(COLLECTION_DATA_KEY)) || {}; } catch {}
-  localStorage.setItem(COLLECTION_DATA_KEY, JSON.stringify({ deckFolders: folders, binders: binderMap, pool: poolMap, printings: prev.printings || [] }));
+  localStorage.setItem(COLLECTION_DATA_KEY, JSON.stringify({ deckFolders: folders, binders: binderMap, pool: poolMap, printings: prints.length ? prints : prev.printings || [] }));
+  loadCollection(); // rehace carpetas e índice de ediciones con lo recién importado
 }
 
 // ── Cartas vendibles: copias por encima de lo que piden todos los mazos ─────────
@@ -124,8 +151,7 @@ function sellableCards() {
     const need = needed[name] || 0;
     const extra = total - need;
     if (extra > 0 && total >= 2) {
-      // Se venden las copias que sobran; contamos las MÁS BARATAS (las buenas se quedan en el mazo).
-      const sold = copyPrices(name, total).slice(0, extra);
+      const sold = sellableCopyPrices(name, total, extra);
       const value = sold.reduce((a, b) => a + b, 0);
       out.push({ name, total, need, extra, price: extra ? value / extra : 0, value });
     }
@@ -155,12 +181,34 @@ function copyPrices(name, total) {
   while (out.length < total) out.push(byNameP); // copias sin edición en el CSV
   return out.sort((a, b) => a - b);
 }
+// Precio de las copias que sobran. Si sabemos la carpeta de cada copia: primero las de "a vender",
+// luego las de otras carpetas y por último las de mazos; dentro de cada grupo, las más baratas.
+// Sin esa info (CSV importado antes de guardarla): las más baratas.
+function sellableCopyPrices(name, total, extra) {
+  const raw = rawPrintsByName[name] || rawPrintsByName[name.split(" // ")[0]] || [];
+  if (!raw.length || raw.some((p) => !p.binder)) return copyPrices(name, total).slice(0, extra);
+  const rank = (p) => (isSellBinder(p.binder) ? 0 : p.binderType === "deck" ? 2 : 1);
+  const copies = [];
+  raw.forEach((p) => { const pr = copyPrice(p) || 0; for (let i = 0; i < p.qty; i++) copies.push({ r: rank(p), pr }); });
+  const byNameP = priceByName[name] || 0;
+  while (copies.length < total) copies.push({ r: 1, pr: byNameP });
+  copies.sort((a, b) => a.r - b.r || a.pr - b.pr);
+  return copies.slice(0, extra).map((c) => c.pr);
+}
 const fmtEur = (v) => v.toFixed(2).replace(".", ",") + "€";
 // "FDC #12 ×2 0,48€ · HOC #189 ✨ ×1 6,12€"
 function editionsLine(name) {
   const eds = editionsOf(name);
   if (!eds.length) return "";
-  return eds.map((e) => `${escapeHtml((e.setCode || "?").toUpperCase())}${e.collectorNumber ? " #" + escapeHtml(e.collectorNumber) : ""}${e.foil ? " ✨" : ""} ×${e.qty}${e.price != null ? ` <b>${fmtEur(e.price)}</b>` : ""}`).join(" · ");
+  return eds.map((e) => {
+    const t = `${escapeHtml((e.setCode || "?").toUpperCase())}${e.collectorNumber ? " #" + escapeHtml(e.collectorNumber) : ""}${e.foil ? " ✨" : ""} ×${e.qty}${e.price != null ? ` <b>${fmtEur(e.price)}</b>` : ""}`;
+    return e.sellQty ? `<span class="ed-sell" title="${e.sellQty} en la carpeta “a vender”">🏷️ ${t}${e.sellQty < e.qty ? ` (${e.sellQty} a vender)` : ""}</span>` : t;
+  }).join(" · ");
+}
+// Aviso en la fila: cuántas copias están ya en la carpeta "a vender".
+function sellBadge(name) {
+  const q = sellBinderQty(name);
+  return q ? ` <span class="sell-badge" title="En la carpeta “a vender”">🏷️ ${q} en a vender</span>` : "";
 }
 
 async function fetchPricesFor(names) {
@@ -234,7 +282,7 @@ function renderVendibles() {
       <button class="sell-toggle${on ? " on" : ""}" data-sell="${escapeHtml(c.name)}" title="Marcar para vender">✓</button>
       ${cardImgTag(c.name)}
       <div class="p-info">
-        <div class="p-name">${escapeHtml(c.name)}</div>
+        <div class="p-name">${escapeHtml(c.name)}${sellBadge(c.name)}</div>
         <div class="p-sub">Tienes ${c.total} · el mazo pide ${c.need} · <b style="color:var(--ok)">sobran ${c.extra}</b></div>
         ${editionsLine(c.name) ? `<div class="p-sub p-eds">${editionsLine(c.name)}</div>` : ""}
       </div>
@@ -356,7 +404,7 @@ function renderColeccion() {
       <button class="sell-toggle${on ? " on" : ""}" data-sell="${escapeHtml(c.name)}" title="Marcar para vender">✓</button>
       ${cardImgTag(c.name)}
       <div class="p-info">
-        <div class="p-name">${escapeHtml(c.name)}</div>
+        <div class="p-name">${escapeHtml(c.name)}${sellBadge(c.name)}</div>
         <div class="p-sub">×${c.qty} copia(s)</div>
         ${editionsLine(c.name) ? `<div class="p-sub p-eds">${editionsLine(c.name)}</div>` : ""}
       </div>

@@ -10,6 +10,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cache = {}; // sid|name -> objeto Scryfall
   const prices = {}; // scryfallId -> {n, f} precio EUR de esa edición
+  const isSell = (b) => !!b && b.trim().toLowerCase() === "a vender";
   const eur = (v) => v.toFixed(2).replace(".", ",") + "€";
   const copyPrice = (p) => { const pr = prices[p.scryfallId]; return pr ? (p.foil ? (pr.f || pr.n) : (pr.n || pr.f)) : null; };
   // Precio de cada edición que tienes (por Scryfall ID, no por nombre: por nombre sale una edición cualquiera).
@@ -75,7 +76,7 @@
     const actions = ctx.actions(name) || [];
     const loc = ctx.locations ? ctx.locations(name) : null;
     const sum = (a) => a.reduce((s, x) => s + x.qty, 0);
-    const chipList = (arr, icon) => arr.map((o) => `<span class="chip">${icon} ${esc(o.name)}${o.qty > 1 ? " ×" + o.qty : ""}</span>`).join("");
+    const chipList = (arr, icon) => arr.map((o) => `<span class="chip${isSell(o.name) ? " chip-sell" : ""}">${isSell(o.name) ? "🏷️" : icon} ${esc(o.name)}${o.qty > 1 ? " ×" + o.qty : ""}</span>`).join("");
     const locHtml = loc ? `
         <div class="modal-loc">
           <div class="loc-row"><b>🗂️ En mazos: ${sum(loc.decks)}</b>${loc.decks.length ? `<div class="chips">${chipList(loc.decks, "🗂️")}</div>` : ""}</div>
@@ -83,7 +84,7 @@
         </div>` : "";
     const edHtml = prints.length ? `
         <div class="modal-eds">${prints.map((p) => { const pr = copyPrice(p); return `
-          <div class="ed-row"><span>${esc((p.setCode || "?").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} ×${p.qty}</span><b>${pr == null ? "…" : pr ? eur(pr) : "–"}</b></div>`; }).join("")}
+          <div class="ed-row${p.sellQty ? " sell" : ""}"><span>${p.sellQty ? "🏷️ " : ""}${esc((p.setCode || "?").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} ×${p.qty}${p.sellQty ? ` <span class="ed-sell-note">${p.sellQty} en a vender</span>` : ""}</span><b>${pr == null ? "…" : pr ? eur(pr) : "–"}</b></div>`; }).join("")}
         </div>` : "";
 
     $("modalBody").innerHTML = `
@@ -118,9 +119,9 @@
       <div class="meta" style="margin-bottom:10px;">${prints.length} versión(es) en tu colección</div>
       <div class="ver-grid">
         ${prints.map((p) => `
-          <div class="ver">
+          <div class="ver${p.sellQty ? " sell" : ""}">
             <img data-sid="${esc(p.scryfallId)}" data-name="${esc(name)}" src="${window.mtgImg ? window.mtgImg.placeholder : ""}" alt="${esc(name)}" />
-            <div class="ver-info">${esc((p.setCode || "").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} · ×${p.qty}${copyPrice(p) ? " · " + eur(copyPrice(p)) : ""}</div>
+            <div class="ver-info">${esc((p.setCode || "").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} · ×${p.qty}${copyPrice(p) ? " · " + eur(copyPrice(p)) : ""}${p.sellQty ? `<div class="ed-sell-note">🏷️ ${p.sellQty} en a vender</div>` : ""}</div>
           </div>`).join("")}
       </div>`;
     if (window.mtgImg) window.mtgImg.load($("modalBody"));

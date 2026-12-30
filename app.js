@@ -49,13 +49,24 @@ function loadCollection() {
 
 // Índice nombre -> printings que TIENES (agrupados por scryfallId+foil, qty sumada).
 let printingsByName = {};
+// Carpeta de ManaBox con lo que ya tienes apartado para vender.
+const SELL_BINDER = "a vender";
+const isSellBinder = (b) => !!b && b.trim().toLowerCase() === SELL_BINDER;
+// Copias de una carta en "a vender" (por carta; funciona aunque las ediciones no sepan su carpeta).
+function sellBinderQty(name) {
+  const alt = name.split(" // ")[0];
+  let q = 0;
+  for (const [b, cards] of Object.entries(binders)) if (isSellBinder(b)) q += cards[name] || (alt !== name ? cards[alt] || 0 : 0);
+  return q;
+}
 function buildPrintingsIndex() {
   printingsByName = {};
   for (const p of printings) {
     if (!p.scryfallId) continue;
     const arr = (printingsByName[p.name] = printingsByName[p.name] || []);
     const ex = arr.find((x) => x.scryfallId === p.scryfallId && x.foil === p.foil && (x.language || "") === (p.language || ""));
-    if (ex) ex.qty += p.qty; else arr.push({ ...p });
+    const sq = isSellBinder(p.binder) ? p.qty : 0; // copias de esta edición en la carpeta "a vender"
+    if (ex) { ex.qty += p.qty; ex.sellQty = (ex.sellQty || 0) + sq; } else arr.push({ ...p, sellQty: sq });
   }
 }
 function ownedPrintings(name) {
@@ -237,6 +248,8 @@ function importCSV(text) {
         collectorNumber: idxCn >= 0 ? (r[idxCn] || "").trim() : "",
         language: idxLang >= 0 ? (r[idxLang] || "").trim().toUpperCase() : "",
         purchasePrice: idxPrice >= 0 ? parseFloat(r[idxPrice]) || 0 : 0,
+        binder: binderName || "Sin carpeta",
+        binderType,
       });
     }
   }
