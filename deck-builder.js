@@ -18,7 +18,8 @@ let orders = {};          // {name: qty|true} pedidas
 let sellMarks = {};       // {name: true} marcadas "para vender"
 let proxies = {};         // {deckName: {cardName: true}} proxies por mazo
 let binders = {};         // {binderName: {cardName: qty}} carpetas no-mazo
-let priceByName = {};     // cache de precios EUR por nombre (para vendibles)
+let priceByName = {};     // precio EUR por nombre: SOLO de respaldo para cartas sin edición conocida
+let priceById = {};       // {scryfallId: {n, f}} precio EUR de CADA edición (normal / foil)
 
 const $ = (id) => document.getElementById(id);
 const norm = (s) => s.trim().toLowerCase();
@@ -123,16 +124,65 @@ function sellableCards() {
     const need = needed[name] || 0;
     const extra = total - need;
     if (extra > 0 && total >= 2) {
-      const price = priceByName[name] || 0;
-      out.push({ name, total, need, extra, price, value: extra * price });
+      // Se venden las copias que sobran; contamos las MÁS BARATAS (las buenas se quedan en el mazo).
+      const sold = copyPrices(name, total).slice(0, extra);
+      const value = sold.reduce((a, b) => a + b, 0);
+      out.push({ name, total, need, extra, price: extra ? value / extra : 0, value });
     }
   }
   out.sort((a, b) => b.value - a.value || b.extra - a.extra || a.name.localeCompare(b.name));
   return out;
 }
 
+// Precio de una copia según su edición exacta (foil usa el precio foil; si no hay, el normal).
+function copyPrice(p) {
+  const pr = priceById[p.scryfallId];
+  if (!pr) return null; // edición aún sin consultar
+  return p.foil ? (pr.f || pr.n) : (pr.n || pr.f);
+}
+// Ediciones que tienes de una carta, cada una con su precio, de la más barata a la más cara.
+function editionsOf(name) {
+  return ownedPrintings(name)
+    .map((p) => ({ ...p, price: copyPrice(p) }))
+    .sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
+}
+// Precio de cada copia física (una entrada por copia). Sin ediciones conocidas -> precio por nombre (aprox.).
+function copyPrices(name, total) {
+  const eds = editionsOf(name);
+  const out = [];
+  eds.forEach((e) => { for (let i = 0; i < e.qty; i++) out.push(e.price || 0); });
+  const byNameP = priceByName[name] || 0;
+  while (out.length < total) out.push(byNameP); // copias sin edición en el CSV
+  return out.sort((a, b) => a - b);
+}
+const fmtEur = (v) => v.toFixed(2).replace(".", ",") + "€";
+// "FDC #12 ×2 0,48€ · HOC #189 ✨ ×1 6,12€"
+function editionsLine(name) {
+  const eds = editionsOf(name);
+  if (!eds.length) return "";
+  return eds.map((e) => `${escapeHtml((e.setCode || "?").toUpperCase())}${e.collectorNumber ? " #" + escapeHtml(e.collectorNumber) : ""}${e.foil ? " ✨" : ""} ×${e.qty}${e.price != null ? ` <b>${fmtEur(e.price)}</b>` : ""}`).join(" · ");
+}
+
 async function fetchPricesFor(names) {
-  const todo = names.filter((n) => priceByName[n] === undefined);
+  // 1) Precio de cada EDICIÓN que tienes (por Scryfall ID): es el bueno.
+  const sids = [...new Set(names.flatMap((n) => ownedPrintings(n).map((p) => p.scryfallId)))].filter((id) => !priceById[id]);
+  for (let i = 0; i < sids.length; i += 75) {
+    const batch = sids.slice(i, i + 75);
+    try {
+      const res = await fetch("https://api.scryfall.com/cards/collection", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ identifiers: batch.map((id) => ({ id })) }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        (data.data || []).forEach((c) => { priceById[c.id] = { n: parseFloat(c.prices?.eur) || 0, f: parseFloat(c.prices?.eur_foil) || 0 }; });
+      }
+    } catch {}
+    batch.forEach((id) => { if (!priceById[id]) priceById[id] = { n: 0, f: 0 }; });
+    if (i + 75 < sids.length) await new Promise((r) => setTimeout(r, 100));
+  }
+  // 2) Respaldo por nombre SOLO para cartas sin edición conocida (CSV sin Scryfall ID).
+  const todo = names.filter((n) => !ownedPrintings(n).length && priceByName[n] === undefined);
   for (let i = 0; i < todo.length; i += 75) {
     const batch = todo.slice(i, i + 75);
     try {
@@ -186,8 +236,9 @@ function renderVendibles() {
       <div class="p-info">
         <div class="p-name">${escapeHtml(c.name)}</div>
         <div class="p-sub">Tienes ${c.total} · el mazo pide ${c.need} · <b style="color:var(--ok)">sobran ${c.extra}</b></div>
+        ${editionsLine(c.name) ? `<div class="p-sub p-eds">${editionsLine(c.name)}</div>` : ""}
       </div>
-      <div class="delta">${c.price > 0 ? `<div class="pct up">${(c.price * c.extra).toFixed(2)}€</div><div class="abs">${c.price.toFixed(2)}€/u</div>` : ""}</div>
+      <div class="delta">${c.value > 0 ? `<div class="pct up">${fmtEur(c.value)}</div><div class="abs">${c.extra > 1 ? fmtEur(c.price) + "/u" : "sobra 1"}</div>` : ""}</div>
     </div>`;
   }).join("") : `<div class="empty"><div class="big">✅</div><div>Nada que mostrar con estos filtros.</div></div>`;
 
@@ -199,6 +250,23 @@ function renderVendibles() {
       renderVendibles();
     };
   });
+}
+
+// Dónde está físicamente cada copia: carpetas-mazo (con el nombre del mazo) y carpetas normales.
+function cardLocations(name) {
+  const folderToDecks = {};
+  (decksData?.decks || []).forEach((dk) => {
+    const f = dk.manaboxFolder || dk.name;
+    (folderToDecks[f] = folderToDecks[f] || []).push(dk.name);
+  });
+  const alt = name.split(" // ")[0];
+  const qtyIn = (m) => m[name] || (alt !== name ? m[alt] || 0 : 0);
+  const decks = [], bins = [];
+  for (const [f, cards] of Object.entries(deckFolders)) { const q = qtyIn(cards); if (q > 0) decks.push({ name: (folderToDecks[f] || [f]).join(" / "), qty: q }); }
+  for (const [b, cards] of Object.entries(binders)) { const q = qtyIn(cards); if (q > 0) bins.push({ name: b, qty: q }); }
+  decks.sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name));
+  bins.sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name));
+  return { decks, binders: bins };
 }
 
 // ── Proxies: dónde tienes proxies y dónde está la carta real ────────────────────
@@ -264,15 +332,18 @@ function renderColeccion() {
   const minPrice = parseFloat($("colMinPrice").value) || 0;
   const onlySel = $("colOnlySel").checked;
 
-  let list = Object.entries(collection).map(([name, qty]) => ({ name, qty, price: priceByName[name] || 0 }));
+  let list = Object.entries(collection).map(([name, qty]) => {
+    const cp = copyPrices(name, qty);
+    return { name, qty, price: cp.length ? cp[cp.length - 1] : 0, min: cp[0] || 0, value: cp.reduce((a, b) => a + b, 0) };
+  });
   if (filter) list = list.filter((c) => norm(c.name).includes(filter));
   if (minPrice > 0) list = list.filter((c) => c.price >= minPrice);
   if (onlySel) list = list.filter((c) => sellMarks[c.name]);
   list.sort((a, b) => b.price - a.price || a.name.localeCompare(b.name));
 
-  const hasPrices = Object.keys(priceByName).length > 0;
+  const hasPrices = Object.keys(priceById).length > 0 || Object.keys(priceByName).length > 0;
   const marked = list.filter((c) => sellMarks[c.name]);
-  const totalVal = list.reduce((s, c) => s + c.price * c.qty, 0);
+  const totalVal = list.reduce((s, c) => s + c.value, 0);
   $("colStatus").innerHTML = `${list.length} cartas` +
     (hasPrices ? ` · valor ≈ <b>${totalVal.toFixed(2)}€</b>` : ` · pulsa 💶 Precios para ordenar por precio`) +
     (marked.length ? ` · <span style="color:var(--ok)">✓ ${marked.length} para vender</span>` : "");
@@ -287,8 +358,9 @@ function renderColeccion() {
       <div class="p-info">
         <div class="p-name">${escapeHtml(c.name)}</div>
         <div class="p-sub">×${c.qty} copia(s)</div>
+        ${editionsLine(c.name) ? `<div class="p-sub p-eds">${editionsLine(c.name)}</div>` : ""}
       </div>
-      <div class="delta">${c.price > 0 ? `<div class="pct up">${c.price.toFixed(2)}€</div>${c.qty > 1 ? `<div class="abs">${(c.price * c.qty).toFixed(2)}€ total</div>` : ""}` : ""}</div>
+      <div class="delta">${c.price > 0 ? `<div class="pct up">${c.min !== c.price ? fmtEur(c.min) + "–" : ""}${fmtEur(c.price)}</div>${c.qty > 1 ? `<div class="abs">${fmtEur(c.value)} total</div>` : ""}` : ""}</div>
     </div>`;
   }).join("") : `<div class="empty"><div class="big">🤷</div><div>Nada que mostrar con estos filtros.</div></div>`;
 
@@ -889,6 +961,7 @@ async function init() {
   };
   window.cardModal.configure({
     printings: (name) => ownedPrintings(name),
+    locations: (name) => cardLocations(name),
     actions: (name) => [
       { label: "📋 Cardmarket", cls: "cm", on: cardmarket[name] != null, run: () => {
           if (cardmarket[name] != null) delete cardmarket[name]; else cardmarket[name] = 1;

@@ -4,10 +4,27 @@
 //   printings(name) -> [{scryfallId, setCode, setName?, collectorNumber, foil, qty}] copias que TIENES
 //   actions(name)   -> [{label, cls, on, run}] botones de estado (CM / pedida / proxy...)
 //   onChange()      -> re-render de la lista de fondo tras una acción
+//   locations(name) -> {decks:[{name, qty}], binders:[{name, qty}]} dónde está cada copia (opcional)
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cache = {}; // sid|name -> objeto Scryfall
+  const prices = {}; // scryfallId -> {n, f} precio EUR de esa edición
+  const eur = (v) => v.toFixed(2).replace(".", ",") + "€";
+  const copyPrice = (p) => { const pr = prices[p.scryfallId]; return pr ? (p.foil ? (pr.f || pr.n) : (pr.n || pr.f)) : null; };
+  // Precio de cada edición que tienes (por Scryfall ID, no por nombre: por nombre sale una edición cualquiera).
+  async function loadPrices(prints) {
+    const ids = [...new Set(prints.map((p) => p.scryfallId))].filter((id) => id && !prices[id]);
+    for (let i = 0; i < ids.length; i += 75) {
+      try {
+        const res = await fetch("https://api.scryfall.com/cards/collection", {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ identifiers: ids.slice(i, i + 75).map((id) => ({ id })) }),
+        });
+        if (res.ok) ((await res.json()).data || []).forEach((c) => { prices[c.id] = { n: parseFloat(c.prices?.eur) || 0, f: parseFloat(c.prices?.eur_foil) || 0 }; });
+      } catch (_) {}
+    }
+  }
   let current = null;
   let ctx = { printings: () => [], actions: () => [], onChange: null };
 
@@ -39,6 +56,11 @@
     }
     if (current !== name) return;
     render(name, card);
+    // Precios por edición: llegan después y se repinta (sin bloquear la ficha).
+    if (prints.some((p) => !prices[p.scryfallId])) {
+      await loadPrices(prints);
+      if (current === name && $("modalVersions")) render(name, card);
+    }
   }
 
   function render(name, card) {
@@ -51,6 +73,18 @@
     const cmUrl = card?.purchase_uris?.cardmarket || `https://www.cardmarket.com/en/Magic/Products/Search?searchString=${encodeURIComponent(name)}`;
     const sfUrl = card?.scryfall_uri || `https://scryfall.com/search?q=${encodeURIComponent('!"' + name + '"')}`;
     const actions = ctx.actions(name) || [];
+    const loc = ctx.locations ? ctx.locations(name) : null;
+    const sum = (a) => a.reduce((s, x) => s + x.qty, 0);
+    const chipList = (arr, icon) => arr.map((o) => `<span class="chip">${icon} ${esc(o.name)}${o.qty > 1 ? " ×" + o.qty : ""}</span>`).join("");
+    const locHtml = loc ? `
+        <div class="modal-loc">
+          <div class="loc-row"><b>🗂️ En mazos: ${sum(loc.decks)}</b>${loc.decks.length ? `<div class="chips">${chipList(loc.decks, "🗂️")}</div>` : ""}</div>
+          <div class="loc-row"><b>📦 En carpetas: ${sum(loc.binders)}</b>${loc.binders.length ? `<div class="chips">${chipList(loc.binders, "📦")}</div>` : ""}</div>
+        </div>` : "";
+    const edHtml = prints.length ? `
+        <div class="modal-eds">${prints.map((p) => { const pr = copyPrice(p); return `
+          <div class="ed-row"><span>${esc((p.setCode || "?").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} ×${p.qty}</span><b>${pr == null ? "…" : pr ? eur(pr) : "–"}</b></div>`; }).join("")}
+        </div>` : "";
 
     $("modalBody").innerHTML = `
       ${img ? `<img class="modal-img" src="${img}" alt="${esc(name)}" onerror="this.style.display='none'" />`
@@ -59,6 +93,8 @@
         <div class="modal-name"><span>${esc(name)}</span>${cost ? `<span class="modal-cost">${esc(cost)}</span>` : ""}</div>
         ${type ? `<div class="modal-type">${esc(type)}</div>` : ""}
         ${text ? `<div class="modal-text">${esc(text)}</div>` : ""}
+        ${locHtml}
+        ${edHtml}
         ${actions.length ? `<div class="modal-actions">${actions.map((a, i) => `<button class="${a.cls}${a.on ? " on" : ""}" data-i="${i}">${a.label}</button>`).join("")}</div>` : ""}
         ${prints.length ? `<button class="btn secondary" id="modalVersions" style="margin-top:10px;">🃏 Versiones que tienes (${prints.length})</button>` : ""}
         <div class="modal-links">
@@ -84,7 +120,7 @@
         ${prints.map((p) => `
           <div class="ver">
             <img data-sid="${esc(p.scryfallId)}" data-name="${esc(name)}" src="${window.mtgImg ? window.mtgImg.placeholder : ""}" alt="${esc(name)}" />
-            <div class="ver-info">${esc((p.setCode || "").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} · ×${p.qty}</div>
+            <div class="ver-info">${esc((p.setCode || "").toUpperCase())}${p.collectorNumber ? " #" + esc(p.collectorNumber) : ""}${p.language ? " · " + esc(p.language) : ""}${p.foil ? " ✨" : ""} · ×${p.qty}${copyPrice(p) ? " · " + eur(copyPrice(p)) : ""}</div>
           </div>`).join("")}
       </div>`;
     if (window.mtgImg) window.mtgImg.load($("modalBody"));

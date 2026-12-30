@@ -651,6 +651,17 @@ const openCardModal = (name) => window.cardModal && window.cardModal.open(name);
 function configureCardModal() {
   window.cardModal.configure({
     printings: (name) => ownedPrintings(name),
+    locations: (name) => {
+      const folderToDecks = {};
+      (decksData?.decks || []).forEach((dk) => { const f = dk.manaboxFolder || dk.name; (folderToDecks[f] = folderToDecks[f] || []).push(dk.name); });
+      const alt = name.split(" // ")[0];
+      const qtyIn = (m) => m[name] || (alt !== name ? m[alt] || 0 : 0);
+      const decks = [], bins = [];
+      for (const [f, cards] of Object.entries(deckFolders)) { const q = qtyIn(cards); if (q > 0) decks.push({ name: (folderToDecks[f] || [f]).join(" / "), qty: q }); }
+      for (const [b, cards] of Object.entries(binders)) { const q = qtyIn(cards); if (q > 0) bins.push({ name: b, qty: q }); }
+      const byQ = (x, y) => y.qty - x.qty || x.name.localeCompare(y.name);
+      return { decks: decks.sort(byQ), binders: bins.sort(byQ) };
+    },
     actions: (name) => {
       const acts = [
         { label: "📋 Cardmarket", cls: "cm", on: cardmarket[name] != null, run: () => {
